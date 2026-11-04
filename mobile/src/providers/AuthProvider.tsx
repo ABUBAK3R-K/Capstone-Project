@@ -32,6 +32,7 @@ interface AuthContextValue {
     options?: { accountType?: AccountType; name?: string },
   ) => Promise<{ needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
+  continueAsGuest: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -41,6 +42,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [initializing, setInitializing] = useState(true);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
+  const [isGuest, setIsGuest] = useState(Boolean(env.devSkipAuth));
 
   useEffect(() => {
     let active = true;
@@ -102,14 +104,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       accountType: profile?.account_type ?? 'customer',
       initializing,
       loadingProfile,
-      isGuest: env.devSkipAuth && !session,
+      isGuest: isGuest && !session,
       signIn: async (email, password) => {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        setIsGuest(false);
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email.trim().toLowerCase(),
+          password,
+        });
         if (error) throw error;
       },
       signUp: async (email, password, options) => {
+        setIsGuest(false);
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: email.trim().toLowerCase(),
           password,
           options: {
             data: {
@@ -123,11 +130,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { needsConfirmation: !data.session };
       },
       signOut: async () => {
+        setIsGuest(false);
         const { error } = await supabase.auth.signOut();
         if (error) throw error;
       },
+      continueAsGuest: () => setIsGuest(true),
     }),
-    [initializing, loadingProfile, profile, session],
+    [initializing, isGuest, loadingProfile, profile, session],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

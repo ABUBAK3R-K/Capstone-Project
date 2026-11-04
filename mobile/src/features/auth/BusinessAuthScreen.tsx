@@ -75,15 +75,20 @@ export function BusinessAuthScreen() {
     setSubmitting(true);
     try {
       if (mode === 'signin') {
+        console.log('[BusinessAuthScreen] Signing in:', email.trim());
         await signIn(email.trim(), password);
+        console.log('[BusinessAuthScreen] Sign in successful');
       } else {
+        console.log('[BusinessAuthScreen] Signing up:', email.trim());
         const { needsConfirmation } = await signUp(email.trim(), password, { accountType: 'business' });
+        console.log('[BusinessAuthScreen] Sign up result, needsConfirmation:', needsConfirmation);
         if (needsConfirmation) {
           setNotice('Check your inbox to confirm your email, then sign in.');
           setMode('signin');
         }
       }
     } catch (caught) {
+      console.error('[BusinessAuthScreen] Error:', caught);
       setError(caught instanceof Error ? caught.message : 'Something went wrong. Try again.');
     } finally {
       setSubmitting(false);

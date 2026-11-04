@@ -87,5 +87,8 @@ export async function submitReport(input: SubmitReportInput): Promise<void> {
     status: 'reported',
   });
 
-  if (error) throw error;
+  if (error) {
+    console.error('Failed to insert problem_report:', error);
+    throw new Error(error.message || 'Failed to record report in database');
+  }
 }

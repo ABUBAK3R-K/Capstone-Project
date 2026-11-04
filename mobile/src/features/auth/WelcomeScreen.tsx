@@ -5,20 +5,15 @@ import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
+import { useAuth } from '@/providers/AuthProvider';
 import { Text } from '@/design/typography';
 import { gradients, motion, palette, radius, shadows, spacing } from '@/design/tokens';
 import type { RootStackParamList } from '@/navigation/types';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
-/**
- * The very first screen an unauthenticated visitor sees. Customer and
- * business are deliberately two full-screen destinations, not a toggle on
- * one form — the two products diverge from here on (see CLAUDE.md's
- * business-accounts navigation notes).
- */
 export function WelcomeScreen() {
+  const { continueAsGuest } = useAuth();
   const navigation = useNavigation<Navigation>();
   const insets = useSafeAreaInsets();
 
@@ -57,6 +52,16 @@ export function WelcomeScreen() {
           subtitle="List your business and manage bookings"
           onPress={() => navigation.navigate('BusinessAuth')}
         />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Continue as guest"
+          onPress={continueAsGuest}
+          style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1, marginTop: spacing.lg, paddingVertical: spacing.sm }]}
+        >
+          <Text variant="label" tone="inverse" align="center" style={{ textDecorationLine: 'underline' }}>
+            Just browsing? Explore as a guest →
+          </Text>
+        </Pressable>
       </Animated.View>
     </LinearGradient>
   );

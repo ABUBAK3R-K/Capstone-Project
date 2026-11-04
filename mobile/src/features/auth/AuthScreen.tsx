@@ -68,15 +68,20 @@ export function AuthScreen() {
     setSubmitting(true);
     try {
       if (mode === 'signin') {
+        console.log('[AuthScreen] Signing in:', email.trim());
         await signIn(email.trim(), password);
+        console.log('[AuthScreen] Sign in successful');
       } else {
+        console.log('[AuthScreen] Signing up:', email.trim());
         const { needsConfirmation } = await signUp(email.trim(), password);
+        console.log('[AuthScreen] Sign up result, needsConfirmation:', needsConfirmation);
         if (needsConfirmation) {
           setNotice('Check your inbox to confirm your email, then sign in.');
           setMode('signin');
         }
       }
     } catch (caught) {
+      console.error('[AuthScreen] Error:', caught);
       setError(caught instanceof Error ? caught.message : 'Something went wrong. Try again.');
     } finally {
       setSubmitting(false);

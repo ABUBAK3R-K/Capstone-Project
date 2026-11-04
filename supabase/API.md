@@ -72,4 +72,4 @@ const { data } = await supabase.rpc('search_places', { search_query: 'bakery', l
 
 Columns read directly from tables (not via the RPCs) — `problem_reports.location`,
 `businesses.location` — come back as hex EWKB. `parsePostgisPoint` in `mobile/src/lib/geo.ts`
-decodes them. Inserts send GeoJSON (`toGeoJsonPoint`): `{ "type": "Point", "coordinates": [lng, lat] }`.
+decodes them. Inserts send PostGIS WKT (`toGeoJsonPoint` / `toPointWkt`): `"POINT(lng lat)"`.

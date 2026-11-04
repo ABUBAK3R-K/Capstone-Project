@@ -80,8 +80,8 @@ describe('formatDistance', () => {
 });
 
 describe('toGeoJsonPoint', () => {
-  it('orders coordinates [lng, lat] as GeoJSON requires', () => {
-    expect(toGeoJsonPoint({ lat: 12.9, lng: 77.6 })).toEqual({ type: 'Point', coordinates: [77.6, 12.9] });
+  it('formats coordinates as WKT POINT(lng lat) for PostGIS', () => {
+    expect(toGeoJsonPoint({ lat: 12.9, lng: 77.6 })).toBe('POINT(77.6 12.9)');
   });
 });
 

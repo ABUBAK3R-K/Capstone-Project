@@ -111,7 +111,7 @@ describe('reports', () => {
         user_id: 'u1',
         photo_url: 'https://cdn/x.jpg',
         category: 'Garbage',
-        location: { type: 'Point', coordinates: [77.6, 12.9] },
+        location: 'POINT(77.6 12.9)',
         description: null,
         status: 'reported',
       },
@@ -179,7 +179,7 @@ describe('businesses', () => {
     expect(sent).toMatchObject({ name: 'Salon', contact_phone: '123', description: null });
   });
 
-  it('converts a location patch to GeoJSON and appends verification documents', async () => {
+  it('converts a location patch to PostGIS WKT and appends verification documents', async () => {
     const update = mockQuery({});
     const docs = mockQuery({});
     expectQueries(update, docs);
@@ -187,7 +187,7 @@ describe('businesses', () => {
     await updateBusiness('b1', { name: 'New', location: { lat: 1, lng: 2 } });
     await addVerificationDocument({ ...businessRow, verification_documents: ['b1/a.jpg'] } as unknown as Business, 'b1/b.jpg');
 
-    expect(argsOf(update.calls, 'update')).toEqual([{ name: 'New', location: { type: 'Point', coordinates: [2, 1] } }]);
+    expect(argsOf(update.calls, 'update')).toEqual([{ name: 'New', location: 'POINT(2 1)' }]);
     expect(argsOf(docs.calls, 'update')).toEqual([{ verification_documents: ['b1/a.jpg', 'b1/b.jpg'] }]);
   });
 

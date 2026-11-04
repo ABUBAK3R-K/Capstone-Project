@@ -12,12 +12,6 @@ const config: ExpoConfig = {
   orientation: 'portrait',
   scheme: 'cityguide',
   userInterfaceStyle: 'light',
-  newArchEnabled: true,
-  splash: {
-    resizeMode: 'contain',
-    backgroundColor: '#140E0C',
-  },
-  assetBundlePatterns: ['**/*'],
   ios: {
     supportsTablet: true,
     bundleIdentifier: 'com.cityguide.app',
@@ -60,6 +54,13 @@ const config: ExpoConfig = {
       },
     ],
     'expo-font',
+    [
+      'expo-splash-screen',
+      {
+        resizeMode: 'contain',
+        backgroundColor: '#140E0C',
+      },
+    ],
   ],
   experiments: {
     typedRoutes: false,

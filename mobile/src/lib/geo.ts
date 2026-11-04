@@ -88,9 +88,21 @@ function decodeEwkbHexPoint(hex: string): LatLng | null {
   return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
 }
 
-/** GeoJSON payload accepted by PostgREST when inserting into a geography column. */
-export function toGeoJsonPoint({ lat, lng }: LatLng) {
-  return { type: 'Point' as const, coordinates: [lng, lat] };
+/**
+ * PostGIS geography point formatted as Well-Known Text (WKT).
+ * PostgREST parses WKT (e.g. "POINT(lng lat)") for `geography(Point, 4326)` columns.
+ * Passing a raw GeoJSON object causes PostGIS to throw "parse error - invalid geometry".
+ */
+export function toPointWkt({ lat, lng }: LatLng): string {
+  return `POINT(${lng} ${lat})`;
+}
+
+/**
+ * Formats a coordinate pair for PostgREST PostGIS geography columns.
+ * PostGIS expects WKT ("POINT(lng lat)").
+ */
+export function toGeoJsonPoint({ lat, lng }: LatLng): string {
+  return `POINT(${lng} ${lat})`;
 }
 
 /** Map region that comfortably frames the given radius around a point. */

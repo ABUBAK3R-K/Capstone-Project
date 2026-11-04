@@ -90,7 +90,7 @@ describe('contributePlace', () => {
         subcategory: 'bakery',
         description: null,
         address: null,
-        location: { type: 'Point', coordinates: [77.59, 12.97] },
+        location: 'POINT(77.59 12.97)',
         source: 'user_added',
         created_by: 'user-1',
       },
