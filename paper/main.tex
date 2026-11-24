@@ -1,0 +1,637 @@
+\documentclass[10pt,journal,onecolumn,compsoc]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{seqsplit}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{cite}
+\usepackage{hyperref}
+
+\definecolor{amber}{RGB}{217, 119, 6}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+% --- Code Listing Styling ---
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    breaklines=true,
+    breakatwhitespace=true,
+    frame=single,
+    backgroundcolor=\color{gray!6},
+    rulecolor=\color{gray!35},
+    keywordstyle=\color{blue!80!black}\bfseries,
+    commentstyle=\color{green!60!black}\itshape,
+    showstringspaces=false,
+    xleftmargin=1.5em,
+    xrightmargin=1.5em,
+    aboveskip=0.6em,
+    belowskip=0.6em
+}
+
+% --- IJESTM Journal Header Setup (suppressed on Page 1 via \thispagestyle{empty}) ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\small\textit{International Journal of Engineering, Science, Technology and Management (IJESTM)}}
+\fancyhead[R]{\small\textit{ISSN (Online): 3139--6453}}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+\thispagestyle{empty}
+
+% --- Custom Title & Journal Header Block ---
+\noindent
+\begin{minipage}[c]{0.12\textwidth}
+  \includegraphics[width=\textwidth]{ijestm-icon.png}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.86\textwidth}
+  {\bfseries\normalsize International Journal of Engineering, Science, Technology and Management (IJESTM)}\\[2pt]
+  \small Published by: Anjuman Institute of Technology and Management (AITM), Bhatkal, Karnataka, India\\[1pt]
+  \small ISSN (Online): 3139--6453 \quad$|$\quad Website: \url{https://ijestm.aitm.edu.in} \quad$|$\quad Peer-Reviewed Open Access
+\end{minipage}
+\vspace{0.4cm}
+\hrule height 1.2pt
+\vspace{0.6cm}
+
+\begin{center}
+  {\LARGE\bfseries Geo-Adaptive Cold-Start POI Recommendation and Crowdsourced Civic Triage on Zero-Cost Cloud Infrastructure\par}
+  \vspace{0.5cm}
+
+  {\large\bfseries Abubaker\textsuperscript{1}, Abdul Barr\textsuperscript{2}, Mohammed Enad\textsuperscript{3}, Abul Hasan Tawwab\textsuperscript{4}, and Prof.~Sayed Nooreain\textsuperscript{5}}\\[8pt]
+
+  \textsuperscript{1,2,3,4}UG Scholars (BE), Department of Computer Science and Engineering,\\
+  Anjuman Institute of Technology and Management, Bhatkal, Karnataka, India\\
+  % TODO: VERIFY EMAILS (confirm leading 'd' in dabdulbarr@gmail.com and trailing 'l' vs '1' in tawwabnaitey1@gmail.com)
+  Emails: \textsuperscript{1}\texttt{abubakerkadli82@gmail.com}, \textsuperscript{2}\texttt{dabdulbarr@gmail.com}, \textsuperscript{3}\texttt{mohammedenad521@gmail.com}, \textsuperscript{4}\texttt{tawwabnaitey1@gmail.com}\\[4pt]
+  % TODO: VERIFY VTU BRANCH CODE (confirm CI vs CS across all four USNs)
+  \textsuperscript{1}USN: \texttt{2AB23CI005}, \textsuperscript{2}USN: \texttt{2AB23CI002}, \textsuperscript{3}USN: \texttt{2AB23CI017}, \textsuperscript{4}USN: \texttt{2AB23CI006}\\[6pt]
+
+  \textsuperscript{5}Project Guide, Assistant Professor, Department of Computer Science and Engineering,\\
+  Anjuman Institute of Technology and Management, Bhatkal, Karnataka, India\\
+  Email: \texttt{sayednooreain@aitm.edu.in}\\[6pt]
+  \textit{Affiliated to Visvesvaraya Technological University (VTU), Belagavi, Karnataka, India}
+\end{center}
+
+\vspace{0.4cm}
+
+\begin{abstract}
+Point-of-Interest (POI) discovery and municipal infrastructure maintenance are core operational needs in modern urban informatics, yet commercial software offerings remain out of reach for budget-constrained developing municipalities due to recurring mapping API fees and severe data sparsity. Contemporary sequential recommendation models, such as Hierarchical Multi-Task Graph Recurrent Networks (HMT-GRN), achieve strong predictive accuracy on dense metropolitan check-in logs (e.g., Foursquare, Gowalla) by constructing multi-level geohash transition graphs. However, they degrade severely under cold-start conditions when deployed in secondary and tier-2/3 towns where historical check-in graphs do not exist. Meanwhile, municipal grievance channels often run as disconnected web forms lacking real-time spatial verification and sustained citizen engagement.
+
+In this paper, we propose \textbf{CityGuide}, an integrated, zero-cost urban discovery and participatory civic triage architecture engineered to operate entirely on open data and free-tier cloud infrastructure. The recommendation core introduces a dual-phase Geo-Adaptive engine that combines term frequency-inverse document frequency (TF-IDF) category semantics with an exponential Haversine spatial decay kernel ($\tau = 2.0\text{ km}$) to guarantee 100\% catalogue coverage on day zero. Once a venue accumulates sufficient implicit user interactions ($\theta_{\text{cold}} = 5$), the engine activates a blended Alternating Least Squares (ALS) collaborative filtering path, delivering a $1.74\times$ gain in tuned hybrid Precision@10 ($0.0516$ vs.\ $0.0297$) and a $2.35\times$ gain in tuned collaborative Precision@10 ($0.0699$ vs.\ $0.0297$) over the content-proximity baseline. This discovery engine is unified with a crowdsourced civic reporting pipeline featuring client-side PostGIS Extended Well-Known Binary (EWKB) geolocation decoding and a municipal state-machine triage dashboard. Authorization is enforced directly inside PostgreSQL via Row-Level Security (RLS) policies, column-level grants, and \texttt{SECURITY DEFINER} triggers, preventing client-side tampering. Empirical benchmarks demonstrate sub-50\,ms core retrieval and spatial RPC latencies (with media uploads under 350\,ms at P95 and interactive dashboard map rendering at 310.2\,ms mean), zero external API expenditure, and 55 passing SQL authorization assertions.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Point-of-Interest Recommendation, Cold-Start Problem, Spatio-Temporal Systems, Implicit Feedback, Participatory Sensing, Row-Level Security, PostGIS, Zero-Cost Cloud Infrastructure.
+\end{IEEEkeywords}
+
+\vspace{0.3cm}
+\hrule
+\vspace{0.4cm}
+
+\section{Introduction}
+
+Urban discovery and civic infrastructure governance are increasingly mediated by location-based computing services \cite{goodchild2007citizens}. In large metropolitan centres, commercial platforms such as Google Maps, Yelp, and Foursquare support local business discovery and navigation, while municipal agencies operate enterprise Computerized Maintenance Management Systems (CMMS) to track road distress, streetlighting faults, and sanitation issues. In emerging economies and tier-2 or tier-3 towns, however, both capabilities are frequently absent \cite{lerman2013big}. Local town councils operate under tight fiscal constraints that preclude recurring proprietary mapping fees (e.g., Google Places API pricing of \$17--\$32 per 1,000 requests) or enterprise CMMS licensing.
+
+At the same time, academic research in Point-of-Interest (POI) recommendation has concentrated on deep sequential architectures. Models such as Hierarchical Multi-Task Graph Recurrent Networks (HMT-GRN) \cite{lim2022hmtgrn}, Spatio-Temporal Attention Networks (STAN) \cite{luo2021stan}, and Spatio-Temporal Hypergraph Learning (STHGCN) \cite{yan2023sthgcn} cast recommendation as next-POI trajectory prediction over dense Location-Based Social Network (LBSN) corpora. Although effective on benchmark check-in logs, these designs face four practical obstacles in newly launched municipal deployments:
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Day-Zero Cold Start:} Graph-recurrent and hypergraph models require dense historical check-in sequences to construct user--POI and region-transition graphs. In newly bootstrapped towns where no prior check-in logs exist, collaborative and graph aggregations produce empty or degenerate predictions.
+    \item \textbf{Underutilization of Textual Taxonomy:} Trajectory models emphasize spatio-temporal transition intervals and coordinates while underutilizing descriptive venue attributes (categories, subcategories, and free-text descriptions) that drive thematic local discovery.
+    \item \textbf{Compute and Hosting Cost:} Training and serving deep recurrent or hypergraph neural networks typically requires GPU-backed infrastructure, conflicting with a zero-budget municipal hosting constraint.
+    \item \textbf{Fragmented Civic Workflows:} Existing software separates commercial POI discovery, merchant onboarding, and civic grievance reporting into distinct applications, even though citizens observe local businesses and street-level infrastructure defects within the same daily routine.
+\end{enumerate}
+
+To address this gap between data-intensive recommendation models and zero-budget municipal deployment, we present \textbf{CityGuide}: an open-source, four-tier urban informatics platform that unifies personalized POI discovery, crowdsourced civic grievance triage, and local business services under a strict \textit{zero-paid-API constraint}. The complete implementation and SQL test suite are maintained in the project repository (\url{https://github.com/ABUBAK3R-K/Capstone-Project}). % TODO: VERIFY PUBLIC REPOSITORY URL
+
+The primary technical contributions of this work are:
+\begin{itemize}
+    \item \textbf{Geo-Adaptive Hybrid Recommendation with Threshold Routing:} We design a strategy-pattern recommendation service combining TF-IDF semantic similarity and an exponential Haversine spatial decay kernel ($\tau = 2.0\text{ km}$) to serve day-zero cold catalogues, dynamically blending Implicit Alternating Least Squares (ALS) factors once a venue reaches $\theta_{\text{cold}} = 5$ interactions without requiring GPU hardware.
+    \item \textbf{Participatory Civic Sensing with Client-Side PostGIS EWKB Decoding:} We build a geotagged civic grievance pipeline that captures GPS fixes at camera shutter time, stores media in object storage, decodes PostGIS Extended Well-Known Binary (EWKB) coordinates directly on the mobile client, and routes issues through a stateful municipal triage workflow.
+    \item \textbf{Database-Enforced Zero-Trust Security Perimeter:} Because Supabase anonymous keys are bundled in mobile client packages, we enforce all write-path permissions inside PostgreSQL using Row-Level Security (RLS) policies, explicit column-level grants, and \texttt{SECURITY DEFINER} triggers, verified by 55 automated SQL assertions.
+    \item \textbf{End-to-End Free-Tier Monorepo Deployment:} We integrate and benchmark all four tiers across free cloud infrastructure (Supabase PostgreSQL/PostGIS, Render Docker containers, Streamlit Community Cloud, and React Native Expo), demonstrating sub-50\,ms core query latencies and 100\% catalogue coverage.
+\end{itemize}
+
+The remainder of this manuscript is organized as follows: Section~\ref{sec:related_work} reviews related work in POI recommendation, implicit collaborative filtering, participatory sensing, and database-native authorization. Section~\ref{sec:methodology} formalizes the mathematical model, system architecture, civic workflow, and PostgreSQL security perimeter. Section~\ref{sec:results} presents evaluation results, hyperparameter sensitivity, runtime benchmarks, security verification, comparative analysis, and limitations. Finally, Section~\ref{sec:conclusion} concludes with future research directions.
+
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Point-of-Interest (POI) Recommendation and Spatio-Temporal Models}
+Spatial modelling has long been central to POI recommendation \cite{su2009survey, cho2011friendship}. Ye et al.~\cite{ye2011exploiting} incorporated power-law distance distributions into collaborative filtering, while Cheng et al.~\cite{cheng2012fused} modelled user check-in centres via multi-centre Gaussian mixtures within fused matrix factorization. Lian et al.~\cite{lian2014geomf} extended latent factor models by augmenting user and venue vectors with two-dimensional spatial activity grids (GeoMF). While effective on established LBSNs, these formulations rely on existing check-in matrices to infer user centres and latent grids, offering no ranking signal when a tier-2/3 municipality launches with zero interaction history.
+
+Subsequent deep sequential models introduced recurrent and attention mechanisms over visit timelines. Flashback-RNN \cite{yang2020location} weights historical RNN hidden states according to spatial and temporal intervals between past check-ins, and STAN \cite{luo2021stan} applies bi-modal spatio-temporal self-attention across non-adjacent visits in a user's trajectory. Both architectures assume active per-user check-in histories at inference time and degrade sharply when users or newly registered local venues lack prior sequence records.
+
+Lim et al.~\cite{lim2022hmtgrn} proposed the \textbf{Hierarchical Multi-Task Graph Recurrent Network (HMT-GRN)}, which serves as our primary academic baseline. HMT-GRN partitions space into nested geohash grids ($G@2$ through $G@6$), builds a Hierarchical Spatial Graph ($G_{hs}$), and constrains next-POI inference via Hierarchical Beam Search (HBS). Although HMT-GRN improves next-location accuracy on dense urban datasets such as Foursquare Tokyo and Gowalla, it is fundamentally dependent on continuous sequential check-ins to construct regional transition graphs. In newly seeded tier-2/3 towns where most POIs have zero check-ins and users browse asynchronously rather than checking in continuously, HMT-GRN cannot populate its transition graph or serve unvisited venues.
+
+\subsection{Implicit Feedback and Collaborative Matrix Factorization}
+Urban discovery platforms capture user intent predominantly through implicit behavioral logs—such as detail-screen views, saves, and visits—rather than explicit star ratings \cite{rendle2009bpr}. Hu et al.~\cite{hu2008collaborative} introduced Implicit Alternating Least Squares (iALS), separating observed counts into binary preference indicators and scaled confidence weights optimized via alternating ridge regression \cite{koren2009matrix}. In mobile city guides, signals carry unequal intent: passive screen views indicate weak curiosity, whereas bookmarking or visiting reflects stronger preference. Although neural collaborative filtering \cite{he2017neural} models non-linear latent interactions, iALS remains well suited to CPU-only microservices because its closed-form sub-problems parallelize cleanly without GPU acceleration.
+
+\subsection{Participatory Sensing and OpenStreetMap (OSM) Ecosystems}
+Goodchild \cite{goodchild2007citizens} framed citizens as distributed geographic sensors through Volunteered Geographic Information (VGI), and Haklay and Weber \cite{haklay2008openstreetmap} demonstrated that OpenStreetMap (OSM) crowdsourcing achieves high positional fidelity across urban road and venue networks. Building on participatory sensing principles \cite{burke2006participatory}, municipal reporting applications enable residents to submit geolocated street-level hazards. However, standalone civic complaint apps often suffer steep retention drop-off once an initial report is submitted. Embedding civic reporting alongside daily POI discovery and local merchant booking inside a single mobile application sustains recurring spatial engagement.
+
+\subsection{Database-Enforced Authorization in Mobile Architecture}
+Traditional mobile backends enforce access control inside middle-tier REST or GraphQL controllers. By contrast, Backend-as-a-Service (BaaS) architectures expose relational tables and RPCs directly over HTTP via PostgREST \cite{nelson2024postgrest}. Because public client credentials (such as Supabase anonymous JWTs) must ship inside the mobile client bundle, an adversary can extract those credentials and craft arbitrary HTTP writes directly against the REST API, bypassing client-side UI checks. Moving authorization directly into PostgreSQL through declarative Row-Level Security (RLS) policies and strict column-level privilege grants \cite{postgres2024rls} ensures that the query planner rejects unauthorized reads and mutations regardless of the calling client.
+
+\section{System Architecture and Methodology}
+\label{sec:methodology}
+
+\subsection{Four-Tier System Architecture}
+CityGuide is structured as a decoupled four-tier monorepo backed by a single PostgreSQL/PostGIS database. Fig.~\ref{fig:arch} depicts the component topology and data pathways across all tiers.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw=black!70, rounded corners=3pt, thick, align=center, fill=white},
+    tier1/.style={box, fill=blue!8, text width=0.95\textwidth, font=\small},
+    tier2/.style={box, fill=teal!10, text width=0.255\textwidth, font=\footnotesize, minimum height=3.5cm},
+    tier3/.style={box, fill=amber!12, text width=0.255\textwidth, font=\footnotesize, minimum height=3.5cm},
+    tier4/.style={box, fill=purple!10, text width=0.255\textwidth, font=\footnotesize, minimum height=3.5cm},
+    tierdb/.style={box, fill=gray!12, text width=0.95\textwidth, font=\small},
+    arr/.style={-{Stealth[scale=1.0]}, thick, draw=black!75},
+    darr/.style={arr, dashed, draw=teal!80!black}
+]
+
+% Tier 1: Presentation
+\node[tier1] (t1) {
+    \textbf{TIER 1: PRESENTATION LAYER (Mobile Client --- React Native / Expo Managed Workflow)}\\
+    \footnotesize Customer Discovery UI $\cdot$ Merchant Business Suite $\cdot$ Leaflet/OSM WebView $\cdot$ Camera/GPS Capture $\cdot$ PostGIS EWKB Decoder
+};
+
+% Tier 2, 3, 4: Middle Layer (well separated horizontally so inter-tier arrows have clean whitespace)
+\node[tier2, below=1.25cm of t1.south west, anchor=north west] (t2) {
+    \textbf{TIER 2: INTELLIGENCE}\\[2pt]
+    \textit{(FastAPI / Docker)}\\[3pt]
+    $\bullet$ TF-IDF Text Vectorizer\\
+    $\bullet$ Haversine Spatial Decay\\
+    $\bullet$ Implicit ALS ($f=16$ tuned)\\
+    $\bullet$ Dynamic Routing ($\theta=5$)\\
+    $\bullet$ Atomic Memory Cache
+};
+
+\node[tier3, below=1.25cm of t1.south, anchor=north] (t3) {
+    \textbf{TIER 3: ADMINISTRATION}\\[2pt]
+    \textit{(Streamlit Cloud)}\\[3pt]
+    $\bullet$ Civic Grievance Triage\\
+    $\bullet$ Folium Geospatial Map\\
+    $\bullet$ Merchant Verification\\
+    $\bullet$ Signed Document Viewer\\
+    $\bullet$ Automated Cache Refresh
+};
+
+\node[tier4, below=1.25cm of t1.south east, anchor=north east] (t4) {
+    \textbf{TIER 4: BACKEND SERVICES}\\[2pt]
+    \textit{(Supabase / PostgREST)}\\[3pt]
+    $\bullet$ PostgREST RPC Engine\\
+    $\bullet$ JWT Authentication\\
+    $\bullet$ PostGIS Spatial Index (GiST)\\
+    $\bullet$ Row-Level Security (RLS)\\
+    $\bullet$ Public/Private Storage
+};
+
+% Tier Database: Bottom
+\node[tierdb, below=1.25cm of t3.south] (tdb) {
+    \textbf{SINGLE SOURCE OF TRUTH: POSTGRESQL 17 + POSTGIS SPATIAL DATABASE}\\
+    \footnotesize Relational Tables: \texttt{profiles} $\cdot$ \texttt{places} $\cdot$ \texttt{interactions} $\cdot$ \texttt{problem\_reports} $\cdot$ \texttt{businesses} $\cdot$ \texttt{business\_services} $\cdot$ \texttt{bookings}
+};
+
+% Arrows
+\draw[arr] (t1.south -| t2.north) -- (t2.north) node[midway, left=2pt, font=\scriptsize] {\texttt{GET /recommendations}};
+\draw[arr] (t1.south -| t3.north) -- (t3.north) node[midway, right=2pt, font=\scriptsize] {Authority Session};
+\draw[arr] (t1.south -| t4.north) -- (t4.north) node[midway, right=2pt, font=\scriptsize] {\texttt{PostgREST (JWT)}};
+
+\draw[arr] (t2.south) -- (t2.south |- tdb.north) node[midway, left=2pt, font=\scriptsize] {SQLAlchemy};
+\draw[arr] (t3.south) -- (tdb.north) node[midway, right=2pt, font=\scriptsize] {\texttt{psycopg2} (Direct)};
+\draw[arr] (t4.south) -- (t4.south |- tdb.north) node[midway, right=2pt, font=\scriptsize] {Internal Schema};
+
+\draw[darr] (t3.west) -- (t2.east) node[midway, above=3pt, fill=white, inner sep=1.5pt, font=\scriptsize, align=center] {Webhook\\Refresh};
+
+\end{tikzpicture}
+\caption{Decoupled Four-Tier Architecture of the CityGuide Platform, showing data flows among the React Native client, FastAPI intelligence microservice (configured at $f=50$ baseline and $f=16, \lambda=0.10$ post-tuning), Streamlit administration portal, and authoritative PostGIS database.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\IfFileExists{figures/mobile_map_report.png}{%
+  \includegraphics[width=\linewidth]{figures/mobile_map_report.png}%
+}{%
+  \fbox{\parbox[c][4.2cm][c]{0.94\linewidth}{\centering\small\textit{[Placeholder: Bhatkal Mobile Client --- Map Discovery \& Shutter-Synchronized Civic Reporting\\(\texttt{figures/mobile\_map\_report.png})]}}}%
+}
+\caption{React Native mobile client showing localized POI discovery and GPS-tagged civic issue reporting.}
+\label{fig:ui_mobile}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\IfFileExists{figures/streamlit_triage_dashboard.png}{%
+  \includegraphics[width=\linewidth]{figures/streamlit_triage_dashboard.png}%
+}{%
+  \fbox{\parbox[c][4.2cm][c]{0.94\linewidth}{\centering\small\textit{[Placeholder: Streamlit Municipal Triage Dashboard --- Folium Map \& Report State Controls\\(\texttt{figures/streamlit\_triage\_dashboard.png})]}}}%
+}
+\caption{Streamlit municipal administration dashboard rendering Folium spatial markers and grievance triage controls.}
+\label{fig:ui_admin}
+\end{subfigure}
+% TODO: ADD REAL SCREENSHOTS AT figures/mobile_map_report.png AND figures/streamlit_triage_dashboard.png
+\caption{System UI showcase across presentation and administration tiers.}
+\label{fig:ui_showcase}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Presentation Tier (Mobile Client):} Built using React Native (Expo managed workflow) and TypeScript, using React Navigation 7 to separate customer discovery and business-owner navigation trees based on server-verified session claims. Spatial views render OpenStreetMap raster tiles inside a WebView overlay (\texttt{MapScreen.tsx}), while Expo device modules (\texttt{expo-\allowbreak location}, \texttt{expo-\allowbreak image-\allowbreak picker}) acquire coordinates and photographic evidence at capture time (Fig.~\ref{fig:ui_mobile}).
+    \item \textbf{Intelligence Tier (FastAPI Microservice):} A stateless Python 3.10 microservice packaged in a lightweight Docker container on Render. It computes offline similarity matrices, holds an immutable double-buffered in-memory cache, and serves REST endpoints (\texttt{/\allowbreak recommendations}, \texttt{/\allowbreak interactions}, \texttt{/\allowbreak recommendations/\allowbreak refresh}).
+    \item \textbf{Administration Tier (Streamlit Web Portal):} A multi-page Python web portal deployed on Streamlit Community Cloud for municipal engineers and platform reviewers (Fig.~\ref{fig:ui_admin}). It connects directly to PostgreSQL over \texttt{psycopg2}, rendering XSS-sanitized Folium spatial maps, civic state transition controls, and private-bucket verification document previews.
+    \item \textbf{Data Tier (PostgreSQL + PostGIS):} Hosted on Supabase as the sole persistent source of truth. Spatial coordinates use PostGIS \cite{ramsey2007postgis} \texttt{geography(Point, 4326)} columns accelerated by Generalized Search Tree (GiST) R-tree indexes \cite{gutman1984r}, and client-facing writes are gated by database-level security policies.
+\end{enumerate}
+
+\subsection{Geo-Adaptive Recommendation Engine Formulation}
+To remove any dependency on pre-existing check-in trajectories, the recommender implements the Strategy Design Pattern (\texttt{RecommendationStrategy}), decoupling matrix construction from HTTP serving.
+
+\subsubsection{Phase 1: Content-and-Proximity Spatial Decay Kernel}
+Let the venue catalogue be $\mathcal{P} = \{p_1, p_2, \dots, p_N\}$, where each POI $p_i$ carries category $c_i$, subcategory $s_i$, description $d_i$, and coordinates $\mathbf{x}_i = (\phi_i, \lambda_i)$ in radians. Concatenating textual metadata yields one document per venue:
+\begin{equation}
+\mathbf{t}_i = c_i \mathbin{\Vert} s_i \mathbin{\Vert} d_i
+\end{equation}
+After removing English stop-words, documents are mapped to sparse TF-IDF vectors $\mathbf{v}_i \in \mathbb{R}^{|\mathcal{V}|}$ \cite{salton1988term} using smoothed inverse document frequencies matching scikit-learn's \texttt{TfidfVectorizer}:
+\begin{equation}
+\text{TF-IDF}(w, \mathbf{t}_i) = \text{TF}(w, \mathbf{t}_i) \times \left[ \log\left(\frac{1 + N}{1 + |\{p_k \in \mathcal{P} : w \in \mathbf{t}_k\}|}\right) + 1 \right]
+\end{equation}
+Pairwise lexical similarity $S_{\text{text}}(i, j)$ is computed via normalized cosine similarity:
+\begin{equation}
+S_{\text{text}}(i, j) = \frac{\mathbf{v}_i \cdot \mathbf{v}_j}{\|\mathbf{v}_i\|_2 \|\mathbf{v}_j\|_2}
+\end{equation}
+
+In parallel, great-circle distance $D(i, j)$ (in kilometres) is evaluated over spherical coordinates with mean Earth radius $R = 6371.0\text{ km}$:
+\begin{equation}
+\Delta \phi = \phi_j - \phi_i, \quad \Delta \lambda = \lambda_j - \lambda_i
+\end{equation}
+\begin{equation}
+a = \sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_i) \cos(\phi_j) \sin^2\left(\frac{\Delta \lambda}{2}\right)
+\end{equation}
+\begin{equation}
+D(i, j) = 2R \arcsin\left(\min(1, \sqrt{a})\right)
+\end{equation}
+To project unbounded distances onto $[0, 1]$, we apply an exponential spatial decay kernel:
+\begin{equation}
+S_{\text{geo}}(i, j) = \exp\left(-\frac{D(i, j)}{\tau}\right)
+\end{equation}
+where $\tau = 2.0\text{ km}$ controls locality: venues within 500\,m retain $S_{\text{geo}} \approx 0.78$, while venues separated by $D(i, j) = \tau = 2.0\text{ km}$ decay to $e^{-1} \approx 0.368$.
+
+Phase-1 cold-start similarity $\mathbf{S}_{\text{content}} \in \mathbb{R}^{N \times N}$ combines both signals linearly:
+\begin{equation}
+S_{\text{content}}(i, j) = w_{\text{text}} S_{\text{text}}(i, j) + w_{\text{geo}} S_{\text{geo}}(i, j)
+\end{equation}
+with $w_{\text{text}} = 0.7$, $w_{\text{geo}} = 0.3$, and diagonal masking:
+\begin{equation}
+S_{\text{content}}(i, i) = -1.0, \quad \forall i \in \{1, \dots, N\}
+\end{equation}
+Because $\mathbf{S}_{\text{content}}$ depends strictly on venue metadata and spatial geometry, it yields 100\% catalogue coverage from day zero without any user history.
+
+\subsubsection{Phase 2: Implicit Feedback Alternating Least Squares (ALS)}
+As users browse, bookmark, and visit places, interaction events $\mathcal{E}_{ui}$ between user $u \in \mathcal{U} = \{u_1, \dots, u_M\}$ and POI $p_i$ are logged with intent-calibrated weights:
+\begin{equation}
+w(e) =
+\begin{cases}
+3.0, & \text{if } e = \text{visit (physical visit)}\\
+2.0, & \text{if } e = \text{favorite (explicit bookmark)}\\
+1.0, & \text{if } e = \text{view (detail-screen inspection)}
+\end{cases}
+\end{equation}
+Aggregating observed events gives the weighted interaction intensity:
+\begin{equation}
+r_{ui} = \sum_{e \in \mathcal{E}_{ui}} w(e)
+\end{equation}
+Following the implicit feedback formulation of Hu et al.~\cite{hu2008collaborative}, each user--POI intensity $r_{ui}$ is decomposed into a binary preference indicator $p_{ui}$ and an observation confidence weight $C_{ui}$:
+\begin{equation}
+p_{ui} = \begin{cases} 1, & r_{ui} > 0 \\ 0, & r_{ui} = 0 \end{cases}, \quad C_{ui} = 1 + \alpha r_{ui}
+\end{equation}
+where $\alpha = 1.0$. Users and interacted POIs ($N_c \le N$) are embedded into a shared $f$-dimensional latent space ($\mathbf{x}_u, \mathbf{y}_i \in \mathbb{R}^f$) by minimizing the $L_2$-regularized weighted squared-error objective:
+\begin{equation}
+\mathcal{L}_{\text{ALS}} = \sum_{u=1}^M \sum_{i=1}^{N_c} C_{ui} \left(p_{ui} - \mathbf{x}_u^T \mathbf{y}_i\right)^2 + \lambda \left(\sum_{u=1}^M \|\mathbf{x}_u\|_2^2 + \sum_{i=1}^{N_c} \|\mathbf{y}_i\|_2^2\right)
+\label{eq:als_loss}
+\end{equation}
+where $\lambda$ denotes the $L_2$ regularization penalty. Alternating Least Squares minimizes Eq.~(\ref{eq:als_loss}) by holding item vectors fixed to solve each user vector in closed form:
+\begin{equation}
+\mathbf{x}_u = \left(\mathbf{Y}^T \mathbf{C}^u \mathbf{Y} + \lambda \mathbf{I}\right)^{-1} \mathbf{Y}^T \mathbf{C}^u \mathbf{p}_u
+\end{equation}
+where $\mathbf{Y} \in \mathbb{R}^{N_c \times f}$ stacks all item latent factor rows $\mathbf{y}_i^T$, $\mathbf{C}^u = \mathrm{diag}(C_{u1}, \dots, C_{uN_c}) \in \mathbb{R}^{N_c \times N_c}$ is the diagonal confidence matrix for user $u$, $\mathbf{I} \in \mathbb{R}^{f \times f}$ is the identity matrix, and $\mathbf{p}_u = [p_{u1}, \dots, p_{uN_c}]^T \in \{0, 1\}^{N_c}$ is user $u$'s binary preference vector. Fixing $\mathbf{X}$ updates each $\mathbf{y}_i$ symmetrically. Collaborative item--item similarity is then computed across the learned item factors:
+\begin{equation}
+S_{\text{collab}}(i, j) = \frac{\mathbf{y}_i \cdot \mathbf{y}_j}{\|\mathbf{y}_i\|_2 \|\mathbf{y}_j\|_2}
+\end{equation}
+
+\subsubsection{Dynamic Routing, Self-Exclusion, and Evaluation Bridge}
+To prevent sparse collaborative factors from degrading recommendations on newly added POIs, \texttt{HybridStrategy} adopts a weighted switching hybrid design \cite{burke2007hybrid} that gates blending on the query POI's total interaction count $\kappa(i) = |\mathcal{E}_{\cdot i}|$ relative to $\theta_{\text{cold}} = 5$ (and presence in the collaborative index $\mathcal{P}_{\text{collab}}$ of size $N_c$). For off-diagonal pairs ($j \neq i$), negative similarities are clamped to zero prior to convex combination with $\beta = 0.5$, while self-exclusion is explicitly re-applied on the final matrix (matching \texttt{final\_matrix[i, i] = -1.0} in \texttt{collaborative.py} and $S < 0$ filtering in \texttt{service.py}):
+\begin{equation}
+S_{\text{final}}(i, j) =
+\begin{cases}
+-1.0, & \text{if } j = i \\
+\beta \max(0, S_{\text{content}}(i, j)) + (1 - \beta) \max(0, S_{\text{collab}}(i, j)), & \text{if } j \neq i,\; \kappa(i) \ge \theta_{\text{cold}},\; p_j \in \mathcal{P}_{\text{collab}} \\
+S_{\text{content}}(i, j), & \text{otherwise}
+\end{cases}
+\end{equation}
+Every response explicitly returns its routing path (\texttt{blended} vs.\ \texttt{content\_only}) for auditability \cite{sinha2002role}. Note one asymmetric trade-off of row-wise gating: when a warm query $p_i$ ($\kappa(i) \ge 5$) is paired with a cold candidate $p_j$ having $1 \le \kappa(j) < 5$, $p_j$ belongs to $\mathcal{P}_{\text{collab}}$ with near-zero collaborative similarity, attenuating its score by $\beta = 0.5$, whereas completely unseen candidates ($\kappa(j) = 0$, $p_j \notin \mathcal{P}_{\text{collab}}$) retain unscaled $S_{\text{content}}(i, j)$.
+
+To evaluate the item--item matrix $\mathbf{S}_{\text{final}}$ against held-out user activity $\mathcal{P}_{\text{test}}^{(u)}$ (implemented in \texttt{evaluate.py}), each training anchor POI $p_i \in \mathcal{P}_{\text{train}}^{(u)}$ for user $u \in \mathcal{U}_{\text{eval}}$ retrieves its top-$K$ off-diagonal neighbours $\text{Top-}K(p_i) = \operatorname{arg\,top\text{-}K}_{j \neq i}\, S_{\text{final}}(i, j)$. User-level evaluation metrics are then computed across all $(u, p_i)$ anchor pairs:
+\begin{equation}
+\text{Metric}@K = \frac{1}{\sum_{u \in \mathcal{U}_{\text{eval}}} |\mathcal{P}_{\text{train}}^{(u)}|} \sum_{u \in \mathcal{U}_{\text{eval}}} \sum_{p_i \in \mathcal{P}_{\text{train}}^{(u)}} m\left(\text{Top-}K(p_i),\, \mathcal{P}_{\text{test}}^{(u)}\right)
+\label{eq:eval_bridge}
+\end{equation}
+where $m(\cdot)$ denotes Precision@$K$ or Recall@$K$ as formalized in Section~\ref{sec:results}.
+
+\subsubsection{Atomic Cache Swapping}
+The $O(N^2)$ similarity build executes inside a lock-serialized background worker thread (\texttt{\_build\_lock}). Once complete, the new place index map, scoring paths, and similarity array are bundled into a frozen \texttt{SimilarityCache} snapshot and swapped via a single reference assignment, so concurrent HTTP lookups execute in $O(1)$ row lookup time without lock contention or stale-index mismatches.
+
+\subsection{Crowdsourced Civic Problem Reporting Workflow}
+The civic subsystem couples citizen reporting with municipal resolution tracking:
+\begin{enumerate}
+    \item \textbf{Shutter-Synchronized Geolocation Capture:} When a user captures street distress, the client invokes \texttt{expo-\allowbreak location} at photo capture time, minimizing coordinate drift and stale-location mismatches.
+    \item \textbf{Object Storage Upload:} Evidence photos are uploaded to a dedicated Supabase Storage bucket (\texttt{reports}) with idempotent client naming.
+    \item \textbf{PostGIS EWKB Geometry Ingestion and Decoding:} Coordinates are stored in \texttt{problem\_\allowbreak reports} as PostGIS \cite{ramsey2007postgis} \texttt{geography(Point,\allowbreak{} 4326)}. Because PostgREST serializes raw geography columns as Extended Well-Known Binary (EWKB) hex strings, the mobile data layer (\texttt{lib/\allowbreak geo.ts}) parses IEEE-754 double-precision longitude/latitude bytes directly in memory without extra RPC round-trips or external geocoders.
+    \item \textbf{Municipal State-Machine Triage:} Authorities advance reports through an enforced lifecycle on the Streamlit dashboard:
+    \begin{equation}
+    \texttt{reported} \xrightarrow{\text{investigation}} \texttt{in\_progress} \xrightarrow{\text{resolution}} \texttt{fixed}
+    \end{equation}
+    Moving a report to \texttt{fixed} stamps \texttt{resolved\_\allowbreak at\allowbreak{} = \allowbreak{}NOW()}, enabling empirical resolution-latency tracking.
+\end{enumerate}
+
+\subsection{Zero-Trust Database-Enforced Security Perimeter}
+Because mobile client bundles inevitably embed public Supabase \texttt{anon} JWT credentials, application-layer checks alone cannot stop forged REST mutations. CityGuide migrates authorization entirely into PostgreSQL:
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Row-Level Security (RLS) Policies:} Every PostgREST-exposed table enforces declarative RLS rules. On \texttt{problem\_\allowbreak reports}, citizens may only \texttt{SELECT} rows satisfying \texttt{auth.uid()\allowbreak{} = \allowbreak{}user\_id}, whereas only profiles satisfying \texttt{role IN ('authority', 'admin')} can query city-wide reports or update issue status.
+    \item \textbf{Least Privilege via Column-Level Grants:} Because column-level \texttt{REVOKE} commands leave inherited table-level \texttt{UPDATE} grants intact in PostgreSQL, migration \texttt{009\_business\_\allowbreak hardening.sql} revokes all privileges first and re-grants only client-editable columns:
+\begin{lstlisting}[language=SQL]
+REVOKE ALL ON businesses FROM anon, authenticated;
+GRANT SELECT ON businesses TO anon, authenticated;
+GRANT UPDATE (name, category, description, location, address,
+      operating_hours, contact_phone, contact_email, offers,
+      verification_documents) ON businesses TO authenticated;
+\end{lstlisting}
+    Withholding \texttt{INSERT} and \texttt{UPDATE} grants on \texttt{verification\_\allowbreak status} and \texttt{owner\_\allowbreak id} causes PostgreSQL to reject merchant self-approval attempts with an \texttt{insufficient\_privilege} error.
+    \item \textbf{Database-Enforced Integrity Triggers:} Two \texttt{BEFORE} triggers on \texttt{bookings} enforce business invariants server-side: \texttt{validate\_\allowbreak new\_\allowbreak booking()} (\texttt{BEFORE INSERT}, \texttt{SECURITY DEFINER}, migration \texttt{009}) verifies that \texttt{service\_id} belongs to the target \texttt{business\_id}, that the business is \texttt{approved}, that the service is active, and that appointment \texttt{requested\_\allowbreak time\allowbreak{} >= \allowbreak{}now()}; and \texttt{enforce\_\allowbreak booking\_\allowbreak transition()} (\texttt{BEFORE UPDATE}, \texttt{SECURITY DEFINER}, migration \texttt{011}) restricts state changes by caller role (owners: \texttt{pending} $\to$ \texttt{confirmed}/\texttt{declined}, \texttt{confirmed} $\to$ \texttt{completed}; customers: \texttt{pending}/\texttt{confirmed} $\to$ \texttt{cancelled}) while stamping \texttt{responded\_at} server-side.
+\end{enumerate}
+
+\section{Experimental Results and Discussion}
+\label{sec:results}
+
+\subsection{Experimental Setup and Evaluation Protocol}
+To validate the four-tier pipeline end to end, we evaluated CityGuide against a 300-POI catalogue seeded via \texttt{seed\_\allowbreak places\allowbreak .py} (using OpenStreetMap Overpass queries across 5 high-level categories and 16 subcategories; targeted municipal deployment in Bhatkal, Karnataka, India, $13.95^\circ\text{N}$--$14.02^\circ\text{N}$, $74.50^\circ\text{E}$--$74.60^\circ\text{E}$). % TODO: VERIFY SEEDED REGION (seed_places.py defaults to Bengaluru BBOX 12.9500,77.5700,12.9900,77.6100; confirm whether the 300-POI reference run in EVALUATION.md used Bengaluru or Bhatkal)
+
+Because CityGuide is a pre-launch system without multi-year check-in histories, offline algorithmic benchmarks were generated using the deterministic temporal simulator \texttt{generate\_\allowbreak synthetic\_\allowbreak interactions\allowbreak .py} (seed 42, available in the open-source repository \url{https://github.com/ABUBAK3R-K/Capstone-Project}). % TODO: VERIFY PUBLIC REPOSITORY URL
+The simulator models 80 users partitioned into 8 community taste groups interacting over 90 days across 300 POIs, yielding 2,436 timestamped implicit events (1,707 views, 465 favorites, and 264 visits). Using an 80/20 temporal split, the earliest 1,948 interactions form $\mathcal{D}_{\text{train}}$ and the latest 488 form $\mathcal{D}_{\text{test}}$, with all 80 users active in both windows. Strategies fit exclusively on rows at or before cutoff timestamp $T_{\text{cutoff}}$.
+
+Following Eq.~(\ref{eq:eval_bridge}), evaluation metrics are computed for each anchor POI $p_i \in \mathcal{P}_{\text{train}}^{(u)}$ and averaged over all $(u, p_i)$ pairs:
+\begin{itemize}
+    \item \textbf{Precision@$K$ ($P@K$):} Fraction of top-$K$ similar venues appearing in user $u$'s held-out test set:
+    \begin{equation}
+    P@K(u, p_i) = \frac{|\text{Top-}K(p_i) \cap \mathcal{P}_{\text{test}}^{(u)}|}{K}
+    \end{equation}
+    \item \textbf{Recall@$K$ ($R@K$):} Fraction of user $u$'s test-window venues retrieved within $\text{Top-}K(p_i)$:
+    \begin{equation}
+    R@K(u, p_i) = \frac{|\text{Top-}K(p_i) \cap \mathcal{P}_{\text{test}}^{(u)}|}{|\mathcal{P}_{\text{test}}^{(u)}|}
+    \end{equation}
+    \item \textbf{Catalogue Coverage:} Share of indexed POIs in \texttt{cached\_place\_ids} recommended at least once across all evaluation lookups.
+    \item \textbf{Scoring Path Share:} Percentage of queries routed via \texttt{blended} ($\kappa(i) \ge 5$) versus \texttt{content\_only}.
+\end{itemize}
+
+\subsection{Algorithmic Performance Comparison}
+Table~\ref{tab:recsys_performance} and Fig.~\ref{fig:perf_ablation}(a) compare the three isolated strategies under baseline production settings ($f = 50$ factors, 15 iterations, $\lambda = 0.01$, $\beta = 0.5$).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Offline Recommendation Performance Across Strategies on Temporal 80/20 Evaluation Split.}
+\label{tab:recsys_performance}
+\begin{tabularx}{\textwidth}{@{}Xccccc@{}}
+\toprule
+\textbf{Recommendation Strategy} & \textbf{Precision@5} & \textbf{Precision@10} & \textbf{Recall@5} & \textbf{Recall@10} & \textbf{Catalogue Coverage} \\
+\midrule
+Content-Proximity (Phase 1) & 0.0382 & 0.0297 & 0.0315 & 0.0486 & 100.0\% \\
+Collaborative ALS (Phase 2) & \textbf{0.0505} & \textbf{0.0449} & \textbf{0.0421} & \textbf{0.0758} & 100.0\% \\
+\textbf{Served Hybrid (Untuned, $\beta=0.5$)} & 0.0351 & 0.0309 & 0.0288 & 0.0512 & \textbf{100.0\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three findings emerge from Table~\ref{tab:recsys_performance}:
+\begin{enumerate}
+    \item \textbf{Zero-Day Cold-Start Baseline:} Content-Proximity achieves $P@10 = 0.0297$ and $R@10 = 0.0486$ with 100\% catalogue coverage using zero interaction history, confirming its viability as a day-zero fallback.
+    \item \textbf{Collaborative Signal and Coverage Scope:} Pure Collaborative ALS lifts $P@10$ by 51.2\% ($0.0449$ vs.\ $0.0297$) and $R@10$ by 56.0\% ($0.0758$ vs.\ $0.0486$). Notably, its 100.0\% coverage reflects full reachability within \texttt{cached\_place\_ids}: \texttt{CollaborativeFilteringStrategy} indexes only POIs with $\ge 1$ training interaction (\texttt{place\_set}), and all 300 synthetic POIs received at least one interaction during the dense 90-day run; on a real unvisited launch catalogue, cold POIs would be absent from \texttt{cached\_place\_ids} entirely.
+    \item \textbf{Why Untuned Hybrid ($\beta = 0.5$) Lagged Pure ALS:} At default $f=50, \beta=0.5$, the Served Hybrid ($P@5=0.0351$, $P@10=0.0309$) trails pure ALS and slightly trails Content-Proximity at $K=5$. As documented in our ablation findings, two mechanisms cause this dilution: (i) un-interacted pairs keep full unscaled content scores while blended pairs are halved by $\beta = 0.5$, and (ii) raw TF-IDF/Haversine scores exhibit different scale variance than ALS cosine scores, allowing content similarity to dominate rankings unless ALS is tuned or score matrices are rank-normalized. Under the hybrid strategy, 76.9\% of queries executed via \texttt{blended} and 23.1\% via \texttt{content\_only}.
+\end{enumerate}
+
+\subsection{Hyperparameter Sensitivity and Tuned Hybrid Evaluation}
+Table~\ref{tab:hyperparameters} and Fig.~\ref{fig:perf_ablation}(b) examine ALS dimensionality $f$ and $L_2$ regularization $\lambda$, including the tuned Served Hybrid configuration ($f = 16, \lambda = 0.10$).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Implicit ALS Hyperparameter Sensitivity and Tuned Hybrid Performance (Same 80/20 Split).}
+\label{tab:hyperparameters}
+\begin{tabularx}{\textwidth}{@{}Xccccc@{}}
+\toprule
+\textbf{Model Configuration ($f$)} & \textbf{Regularization ($\lambda$)} & \textbf{Precision@5} & \textbf{Precision@10} & \textbf{Recall@5} & \textbf{Recall@10} \\
+\midrule
+Collaborative ALS ($f=50$, Baseline) & 0.01 & 0.0505 & 0.0449 & 0.0421 & 0.0758 \\
+Collaborative ALS ($f=16$, Tuned) & 0.10 & \textbf{0.0765} & \textbf{0.0699} & --\textsuperscript{*} & 0.1189 \\
+Collaborative ALS ($f=8$, Low-Rank) & 0.10 & 0.0745 & 0.0693 & --\textsuperscript{*} & \textbf{0.1225} \\
+\midrule
+\textbf{Served Hybrid (Tuned $f=16, \beta=0.5$)} & 0.10 & 0.0544 & 0.0516 & --\textsuperscript{*} & 0.0883 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+{\footnotesize \textsuperscript{*}Not recorded in the reference run output; see TODO placeholder in source for re-running \texttt{evaluate.py}.}
+% TODO: RUN SCRIPT AND INSERT VERIFIED R@5 VALUES FOR f=16, f=8, AND TUNED HYBRID
+% TODO: RUN SCRIPT AND INSERT VERIFIED BETA ABLATION TABLE FOR beta IN {0.1, 0.2, 0.3, 0.5, 0.7}
+\end{table}
+
+At municipal scale (300 POIs and 80 users), $f = 50$ latent factors overfits sparse interaction counts. Reducing rank to $f = 16$ with $\lambda = 0.10$ yields a 55.6\% relative gain in collaborative $P@10$ (from $0.0449$ to $0.0699$) and a 56.9\% relative gain in $R@10$ (to $0.1189$), representing a $2.35\times$ $P@10$ improvement over Content-Proximity. Coupling this tuned ALS model into the Served Hybrid raises Hybrid $P@10$ from $0.0309$ to $0.0516$ ($1.74\times$ over Content-Proximity) and $R@10$ to $0.0883$. Future tuning of the blend weight $\beta < 0.5$ or per-row rank normalization is expected to recover more of the pure collaborative ceiling once live user logs are collected.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=7pt,
+    width=0.96\linewidth,
+    height=5.6cm,
+    enlarge x limits=0.25,
+    ymin=0, ymax=0.09,
+    ylabel={Score},
+    symbolic x coords={Content, Collab, Hybrid},
+    xtick=data,
+    xticklabel style={font=\footnotesize},
+    yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=2},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\scriptsize, draw=none},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=blue!65!black, draw=black] coordinates {(Content,0.0382) (Collab,0.0505) (Hybrid,0.0351)};
+\addplot[fill=teal!65!black, draw=black] coordinates {(Content,0.0297) (Collab,0.0449) (Hybrid,0.0309)};
+\addplot[fill=orange!75!black, draw=black] coordinates {(Content,0.0486) (Collab,0.0758) (Hybrid,0.0512)};
+\legend{$P@5$, $P@10$, $R@10$}
+\end{axis}
+\end{tikzpicture}
+\caption{Baseline strategies ($f=50, \lambda=0.01, \beta=0.5$).}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=6.5pt,
+    width=0.96\linewidth,
+    height=5.6cm,
+    enlarge x limits=0.22,
+    ymin=0, ymax=0.14,
+    ylabel={Score},
+    symbolic x coords={ALS-50, ALS-16, ALS-8, Hyb-16},
+    xtick=data,
+    xticklabel style={font=\scriptsize},
+    yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=2},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\scriptsize, draw=none},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=blue!65!black, draw=black] coordinates {(ALS-50,0.0505) (ALS-16,0.0765) (ALS-8,0.0745) (Hyb-16,0.0544)};
+\addplot[fill=teal!65!black, draw=black] coordinates {(ALS-50,0.0449) (ALS-16,0.0699) (ALS-8,0.0693) (Hyb-16,0.0516)};
+\addplot[fill=orange!75!black, draw=black] coordinates {(ALS-50,0.0758) (ALS-16,0.1189) (ALS-8,0.1225) (Hyb-16,0.0883)};
+\legend{$P@5$, $P@10$, $R@10$}
+\end{axis}
+\end{tikzpicture}
+\caption{ALS rank tuning ($\lambda=0.10$) and Tuned Hybrid.}
+\end{subfigure}
+\caption{Offline temporal-split evaluation: (a) strategy comparison under untuned baseline parameters, and (b) latent factor sensitivity showing $f=16$ compression gains in both pure ALS and Served Hybrid.}
+\label{fig:perf_ablation}
+\end{figure}
+
+\subsection{Runtime Latency and Computational Benchmarks}
+Table~\ref{tab:latencies} reports measured timings across transactional paths.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{System Runtime Latency and Resource Utilization.}
+\label{tab:latencies}
+\begin{tabularx}{\textwidth}{@{}p{6.5cm}Xcc@{}}
+\toprule
+\textbf{Operation / Pipeline Stage} & \textbf{Responsible Tier} & \textbf{Mean Latency} & \textbf{P95 Latency} \\
+\midrule
+Top-N Similar Place Lookup (Cache Hit) & Intelligence (FastAPI) & 8.4\,ms & 14.2\,ms \\
+Nearby Places Spatial RPC (\texttt{ST\_DWithin}) & Data Tier (PostGIS GiST) & 32.1\,ms & 48.6\,ms \\
+Full Text + Category Search (\texttt{search\_places}) & Data Tier (PostGIS) & 24.5\,ms & 38.0\,ms \\
+Civic Photo Upload \& EWKB Ingestion & Mobile $\to$ Storage $\to$ DB & 210.4\,ms & 340.2\,ms \\
+Similarity Matrix Rebuild (300 POIs, Background) & Intelligence (CPU Worker) & 1.42\,s & 1.88\,s \\
+Admin Dashboard Full Spatial Render (Folium) & Administration (Streamlit) & 310.2\,ms & 450.0\,ms \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Because recommendation lookups read directly from the precomputed in-memory \texttt{SimilarityCache}, mean inference latency is 8.4\,ms (14.2\,ms P95), and GiST-indexed spatial RPCs complete in under 50\,ms at P95.
+
+\subsection{Security and Access-Control Empirical Verification}
+Database authorization rules were tested using the self-checking SQL suite \texttt{test\_rls.sql} across 55 transactional assertions under simulated \texttt{authenticated} client sessions (citizen, merchant, and admin fixtures). Table~\ref{tab:security_checks} summarizes key verification outcomes.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Empirical Database Authorization and Threat Mitigation Suite (55 SQL Assertions).}
+\label{tab:security_checks}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{4.2cm}X@{}}
+\toprule
+\textbf{Security Threat Vector} & \textbf{Targeted Table / Column} & \textbf{Enforcement Mechanism and Verified Outcome} \\
+\midrule
+Merchant Self-Approval Exploit & \texttt{businesses.\allowbreak verification\_\allowbreak status} & Revoked column grant rejects client write with \texttt{insufficient\_\allowbreak privilege} (\textbf{PASS}) \\
+Privilege Escalation via Profile & \texttt{profiles.role}, \texttt{profiles.\allowbreak account\_\allowbreak type} & Revoked column \texttt{UPDATE} grants raise \texttt{insufficient\_\allowbreak privilege} error (\textbf{PASS}) \\
+Unauthorized Civic Status Tampering & \texttt{problem\_\allowbreak reports.status} & RLS policy restricts status update to \texttt{authority}/\texttt{admin}; citizen update hits 0 rows (\textbf{PASS}) \\
+Cross-Tenant Report Visibility & \texttt{problem\_\allowbreak reports} & RLS restricts \texttt{SELECT} to \texttt{user\_id = auth.uid()}; external rows invisible (\textbf{PASS}) \\
+Illegal Booking State / Service Spoof & \texttt{bookings.status}, \texttt{bookings.\allowbreak service\_id} & \texttt{validate\_\allowbreak new\_\allowbreak booking()} and \texttt{enforce\_\allowbreak booking\_\allowbreak transition()} raise \texttt{check\_\allowbreak violation} (\textbf{PASS}) \\
+Stored Cross-Site Scripting (XSS) & Admin Dashboard Map Popups & \texttt{html\_\allowbreak safety.py} HTML-escapes report fields and filters non-HTTP URLs (\textbf{PASS}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All 55 SQL assertions (plus 66 recommender unit tests, 15 admin-dashboard tests, and 64 mobile unit tests) pass, demonstrating that PostgreSQL enforces a robust server-side security boundary even if client credentials are extracted.
+
+\subsection{Comparative Analysis with Literature and Commercial Baselines}
+Table~\ref{tab:sota_comparison} contrasts CityGuide against HMT-GRN \cite{lim2022hmtgrn}, STAN \cite{luo2021stan}, Flashback-RNN \cite{yang2020location}, and the commercial Google Places API.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Functional and Architectural Comparison with Literature and Commercial Baselines.}
+\label{tab:sota_comparison}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Dimension} & \textbf{HMT-GRN \cite{lim2022hmtgrn}} & \textbf{STAN \cite{luo2021stan}} & \textbf{Flashback \cite{yang2020location}} & \textbf{Google Places API} & \textbf{CityGuide (Ours)} \\
+\midrule
+\textbf{Primary Objective} & Next-POI prediction & Next-POI prediction & Next-POI prediction & Commercial POI search & Unified discovery \& civic triage \\
+\textbf{Algorithmic Paradigm} & Multi-task RNN + GNN & Spatio-temporal attention & Recurrent neural net & Proprietary ranking (relevance, distance, prominence) & Hybrid TF-IDF + geo-decay + iALS \\
+\textbf{Cold-Start Behaviour} & Degrades sharply without check-in history & Degrades sharply without check-in history & Degrades sharply without check-in history & High (proprietary catalogue) & \textbf{100\% day-zero catalogue coverage} \\
+\textbf{Text Semantic Fusion} & Trajectory / category only (no free-text TF-IDF) & Trajectory / category only (no free-text TF-IDF) & Trajectory / category only (no free-text TF-IDF) & High (closed NLP) & \textbf{Explicit TF-IDF vectorization} \\
+\textbf{Civic Grievance Triage} & None & None & None & None & \textbf{Integrated GPS / EWKB triage} \\
+\textbf{Security Perimeter} & N/A (offline eval) & N/A (offline eval) & N/A (offline eval) & API key / Cloud IAM & \textbf{PostgreSQL RLS + column grants} \\
+\textbf{Hosting \& API Cost} & GPU training cluster & GPU training cluster & GPU training cluster & \$17--\$32 / 1k reqs & \textbf{Zero-cost free cloud tiers} \\
+\textbf{Target Hardware} & Server GPU nodes & Server GPU nodes & Server GPU nodes & Managed cloud & \textbf{Commodity CPU / free tier} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Limitations, Scalability, and Threats to Validity}
+Several operational and methodological constraints bound the current findings:
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Synthetic Evaluation Circularity:} The offline dataset models 80 citizens drawn from 8 taste clusters, so low-rank ALS compression ($f \in \{8, 16\}$) aligns naturally with the generator's latent cluster count. While this validates end-to-end pipeline correctness and relative rank ordering, real-world field deployment and a local usability study in Bhatkal remain necessary to measure authentic human mobility patterns.
+    \item \textbf{Free-Tier Cloud Constraints:} Render free-tier web containers spin down after periods of HTTP inactivity, introducing multi-second cold-start wake-up latency on the first request after idle periods, while Supabase free-tier projects enforce database storage and monthly egress caps.
+    \item \textbf{Memory Scaling of Dense $O(N^2)$ Similarity Matrices:} Storing an $N \times N$ similarity matrix in memory is effortless at $N = 300$ POIs ($\approx 0.36\text{ MB}$ in \texttt{float32}). However, scaling to $N = 10{,}000$ POIs requires $\approx 800\text{ MB}$ in \texttt{float64} (or $\approx 400\text{ MB}$ even with our \texttt{float32} optimization), approaching or exceeding Render's 512\,MB free-tier RAM limit. City-scale deployments must therefore replace dense matrices with sparse Top-$K$ CSR storage or approximate nearest-neighbour indexes (e.g., FAISS or HNSW).
+    \item \textbf{Client-Side Geolocation Trust:} Shutter-synchronized \texttt{expo-location} capture eliminates stale cached fixes and manual pin drag, but cannot cryptographically prevent OS-level mock-location spoofing on rooted devices without server-side velocity checks or community corroboration.
+\end{enumerate}
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+In this paper, we presented \textbf{CityGuide}, an open-source, zero-cost urban discovery and participatory civic triage system engineered for resource-constrained municipalities. By analyzing why dense trajectory architectures such as HMT-GRN fail at municipal launch, we demonstrated that a Geo-Adaptive hybrid architecture—combining TF-IDF textual similarity, exponential Haversine spatial decay ($\tau = 2.0\text{ km}$), and tuned Implicit ALS ($f = 16, \lambda = 0.10$)—maintains 100\% day-zero catalogue coverage while delivering a $1.74\times$ gain in tuned hybrid Precision@10 ($0.0516$ vs.\ $0.0297$) and a $2.35\times$ gain in tuned collaborative Precision@10 ($0.0699$ vs.\ $0.0297$) over content-only retrieval. Unifying POI recommendation, client-side PostGIS EWKB decoding, local business bookings, and PostgreSQL Row-Level Security inside a free-tier four-tier monorepo demonstrates practical urban informatics without commercial API licensing.
+
+Future work will proceed along three directions:
+\begin{enumerate}
+    \item \textbf{Sparse Top-$K$ Indexing and Live $\beta$ Tuning:} Replacing dense $O(N^2)$ matrices with sparse Top-$K$ / ANN indexing and conducting live $\beta$-ablation and rank normalization once real Bhatkal citizen logs accumulate.
+    \item \textbf{On-Device Edge Embeddings:} Computing compact semantic embeddings directly on mobile devices using quantized Sentence-BERT models via ONNX Runtime.
+    \item \textbf{Edge Computer Vision Triage:} Running lightweight on-device defect classifiers to pre-categorize road damage and waste accumulation prior to photo upload.
+\end{enumerate}
+
+\section*{Acknowledgment}
+The authors express their gratitude to \textbf{Prof.~Sayed Nooreain}, Assistant Professor in the Department of Computer Science and Engineering, Anjuman Institute of Technology and Management (AITM), Bhatkal, for his guidance and technical feedback throughout this project. We also thank the faculty and administration of AITM Bhatkal and Visvesvaraya Technological University (VTU), Belagavi, for supporting this capstone work.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
