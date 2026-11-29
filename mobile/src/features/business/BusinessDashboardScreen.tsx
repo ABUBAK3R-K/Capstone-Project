@@ -174,6 +174,10 @@ function BusinessEditor({ business }: { business: Business }) {
   }, [business]);
 
   const saveAbout = async () => {
+    if (!name.trim() || !category.trim()) {
+      setError('Business name and category are required.');
+      return;
+    }
     setSavingAbout(true);
     setError(null);
     try {

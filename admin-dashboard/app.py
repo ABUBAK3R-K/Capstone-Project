@@ -100,14 +100,15 @@ filtered_df = df[(df['status'].isin(status_filter)) & (df['category'].isin(categ
 
 # --- Interactive Map View ---
 st.subheader("🗺️ Geographic Overview")
-if not filtered_df.empty:
-    center_lat = filtered_df['lat'].mean()
-    center_lng = filtered_df['lng'].mean()
+mappable_df = filtered_df.dropna(subset=['lat', 'lng'])
+if not mappable_df.empty:
+    center_lat = mappable_df['lat'].mean()
+    center_lng = mappable_df['lng'].mean()
     m = folium.Map(location=[center_lat, center_lng], zoom_start=13)
 
     colors = {'reported': 'red', 'in_progress': 'orange', 'fixed': 'green'}
 
-    for idx, row in filtered_df.iterrows():
+    for idx, row in mappable_df.iterrows():
         color = colors.get(row['status'], 'blue')
         # Citizen-written fields rendered as HTML — see lib/html_safety.py.
         popup_html = report_popup_html(
@@ -132,12 +133,14 @@ else:
 st.subheader("📋 Actionable Reports")
 
 for idx, row in filtered_df.iterrows():
-    with st.expander(f"{row['category']} — {row['status'].replace('_', ' ').title()} ({row['created_at'].strftime('%Y-%m-%d')})"):
+    created_label = row['created_at'].strftime('%Y-%m-%d') if pd.notna(row.get('created_at')) else 'Unknown date'
+    with st.expander(f"{row['category']} — {row['status'].replace('_', ' ').title()} ({created_label})"):
         cols = st.columns([2, 1, 1])
 
         with cols[0]:
             st.write(f"**Description:** {row['description'] if pd.notna(row['description']) else 'N/A'}")
-            st.write(f"**Coordinates:** {row['lat']:.5f}, {row['lng']:.5f}")
+            coords_text = f"{row['lat']:.5f}, {row['lng']:.5f}" if pd.notna(row.get('lat')) and pd.notna(row.get('lng')) else "N/A"
+            st.write(f"**Coordinates:** {coords_text}")
             if pd.notna(row.get('resolved_at')):
                 st.write(f"**Resolved at:** {row['resolved_at'].strftime('%Y-%m-%d %H:%M')}")
             if is_http_url(row['photo_url']):

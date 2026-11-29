@@ -1,4 +1,5 @@
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAuth } from '@/providers/AuthProvider';
 import { Badge } from '@/design/components/Badge';
@@ -10,6 +11,7 @@ import { SectionHeader } from '@/design/components/SectionHeader';
 import { Text } from '@/design/typography';
 import { palette, spacing } from '@/design/tokens';
 import { updateBookingStatus } from '@/lib/bookings';
+import { errorMessage } from '@/lib/errors';
 import { useBusinessBookings, useInvalidateBusiness, useOwnBusiness } from '@/hooks/useBusiness';
 import type { Booking, BookingStatus } from '@/types/business';
 
@@ -51,13 +53,22 @@ export function BusinessBookingsScreen() {
     );
   }
 
+  const [busyId, setBusyId] = useState<string | null>(null);
+
   const list = bookings ?? [];
   const pending = list.filter((b) => b.status === 'pending');
   const rest = list.filter((b) => b.status !== 'pending');
 
   const respond = async (booking: Booking, status: BookingStatus) => {
-    await updateBookingStatus(booking.id, status);
-    await invalidateBusinessBookings(business.id);
+    setBusyId(booking.id);
+    try {
+      await updateBookingStatus(booking.id, status);
+      await invalidateBusinessBookings(business.id);
+    } catch (caught) {
+      Alert.alert('Could not update booking', errorMessage(caught));
+    } finally {
+      setBusyId(null);
+    }
   };
 
   return (
@@ -74,10 +85,10 @@ export function BusinessBookingsScreen() {
         ) : (
           <View style={styles.list}>
             {pending.map((booking) => (
-              <BookingCard key={booking.id} booking={booking} onRespond={respond} />
+              <BookingCard key={booking.id} booking={booking} busy={busyId === booking.id} onRespond={respond} />
             ))}
             {rest.map((booking) => (
-              <BookingCard key={booking.id} booking={booking} onRespond={respond} />
+              <BookingCard key={booking.id} booking={booking} busy={busyId === booking.id} onRespond={respond} />
             ))}
           </View>
         )}
@@ -88,9 +99,11 @@ export function BusinessBookingsScreen() {
 
 function BookingCard({
   booking,
+  busy,
   onRespond,
 }: {
   booking: Booking;
+  busy: boolean;
   onRespond: (booking: Booking, status: BookingStatus) => Promise<void>;
 }) {
   const meta = STATUS_META[booking.status];
@@ -121,14 +134,14 @@ function BookingCard({
 
       {booking.status === 'pending' ? (
         <View style={styles.actions}>
-          <Button label="Decline" variant="secondary" size="sm" onPress={() => onRespond(booking, 'declined')} />
-          <Button label="Accept" size="sm" onPress={() => onRespond(booking, 'confirmed')} />
+          <Button label="Decline" variant="secondary" size="sm" disabled={busy} onPress={() => void onRespond(booking, 'declined')} />
+          <Button label="Accept" size="sm" loading={busy} onPress={() => void onRespond(booking, 'confirmed')} />
         </View>
       ) : null}
 
       {booking.status === 'confirmed' ? (
         <View style={styles.actions}>
-          <Button label="Mark completed" variant="secondary" size="sm" onPress={() => onRespond(booking, 'completed')} />
+          <Button label="Mark completed" variant="secondary" size="sm" loading={busy} onPress={() => void onRespond(booking, 'completed')} />
         </View>
       ) : null}
     </Card>

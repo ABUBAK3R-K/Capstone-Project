@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { WebView } from 'react-native-webview';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,27 +11,37 @@ import { Chip } from '@/design/components/Chip';
 import { EmptyState } from '@/design/components/EmptyState';
 import { Text } from '@/design/typography';
 import { palette, radius, shadows, spacing } from '@/design/tokens';
-import { PLACE_CATEGORIES } from '@/constants/categories';
-import { env, hasMapTiles } from '@/lib/env';
-import { distanceMeters, regionForRadius } from '@/lib/geo';
+import { PLACE_CATEGORIES, categoryMeta } from '@/constants/categories';
+import { env } from '@/lib/env';
+import { distanceMeters } from '@/lib/geo';
 import { DEFAULT_RADIUS_M } from '@/lib/places';
 import { useLocation } from '@/providers/LocationProvider';
 import { useNearbyPlaces } from '@/hooks/usePlaces';
 import type { RootStackParamList, TabParamList } from '@/navigation/types';
 import type { Place } from '@/types/place';
-import { CategoryMarker } from './components/CategoryMarker';
 import { PlacePeekSheet } from './components/PlacePeekSheet';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 type MapRoute = RouteProp<TabParamList, 'Map'>;
 
+const DEFAULT_TILE_URL = 'https://tile.openstreetmap.de/{z}/{x}/{y}.png';
+
+function safeScriptJson(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
 export function MapScreen() {
   const navigation = useNavigation<Navigation>();
   const route = useRoute<MapRoute>();
   const insets = useSafeAreaInsets();
-  const webViewRef = useRef<WebView>(null);
+  const webViewRef = useRef<WebView<object>>(null);
+  const initialCenterRef = useRef<{ lat: number; lng: number } | null>(null);
 
-  const { center, isResolving, isFallback, retry, override } = useLocation();
+  const { center, isResolving, retry, override } = useLocation();
+  if (!initialCenterRef.current) {
+    initialCenterRef.current = center;
+  }
+
   const [category, setCategory] = useState<string | null>(null);
   const [selected, setSelected] = useState<Place | null>(null);
 
@@ -48,6 +58,109 @@ export function MapScreen() {
 
   const places = data ?? [];
 
+  // PlaceDetail's "Show on map" passes focusPlaceId so we select and center it.
+  useEffect(() => {
+    const focusId = route.params?.focusPlaceId;
+    if (!focusId) return;
+    const match = places.find((p) => p.id === focusId);
+    if (match) {
+      setSelected(match);
+      webViewRef.current?.injectJavaScript(`
+        if (window.map) map.flyTo([${match.lat}, ${match.lng}], 15);
+        true;
+      `);
+    }
+  }, [places, route.params?.focusPlaceId]);
+
+  const mapHtml = useMemo(() => {
+    const start = initialCenterRef.current ?? center;
+    const tileUrl = safeScriptJson(env.mapTileUrl || DEFAULT_TILE_URL);
+    const tileSize = Number.isFinite(env.mapTileSize) ? env.mapTileSize : 256;
+
+    return `<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { padding: 0; margin: 0; background-color: #f7f7f7; }
+    html, body, #map { height: 100%; width: 100vw; }
+    .leaflet-control-attribution { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    var map = L.map('map', { zoomControl: false }).setView([${start.lat}, ${start.lng}], 14);
+    L.tileLayer(${tileUrl}, {
+      maxZoom: 19,
+      tileSize: ${tileSize},
+      zoomOffset: ${tileSize === 512 ? -1 : 0},
+    }).addTo(map);
+
+    var userIcon = L.divIcon({
+      html: '<div style="background-color: #007AFF; width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 4px rgba(0,0,0,0.5);"></div>',
+      className: '',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11]
+    });
+    window.userMarker = L.marker([${start.lat}, ${start.lng}], { icon: userIcon, zIndexOffset: 1000 }).addTo(map);
+    window.placesLayer = L.layerGroup().addTo(map);
+
+    window.renderPlaces = function(items, selectedId) {
+      window.placesLayer.clearLayers();
+      items.forEach(function(place) {
+        var active = place.id === selectedId;
+        var size = active ? 20 : 14;
+        var pinIcon = L.divIcon({
+          html: '<div style="background-color:' + place.color + ';width:' + size + 'px;height:' + size + 'px;border-radius:50%;border:' + (active ? 3 : 2) + 'px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>',
+          className: '',
+          iconSize: [size + 6, size + 6],
+          iconAnchor: [(size + 6) / 2, (size + 6) / 2]
+        });
+        var marker = L.marker([place.lat, place.lng], { icon: pinIcon, zIndexOffset: active ? 500 : 0 }).addTo(window.placesLayer);
+        marker.on('click', function() {
+          window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'select', id: place.id }));
+        });
+      });
+    };
+
+    map.on('click', function() {
+      window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'deselect' }));
+    });
+
+    map.on('contextmenu', function(e) {
+      window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'longpress', lat: e.latlng.lat, lng: e.latlng.lng }));
+    });
+  </script>
+</body>
+</html>`;
+  }, []);
+
+  const markerPayload = useMemo(
+    () =>
+      places.map((p) => ({
+        id: p.id,
+        lat: p.lat,
+        lng: p.lng,
+        color: categoryMeta(p.category).color,
+      })),
+    [places],
+  );
+
+  const syncMarkers = useCallback(() => {
+    const payload = safeScriptJson(markerPayload);
+    const selectedId = safeScriptJson(selected?.id ?? null);
+    webViewRef.current?.injectJavaScript(`
+      if (window.renderPlaces) window.renderPlaces(${payload}, ${selectedId});
+      true;
+    `);
+  }, [markerPayload, selected?.id]);
+
+  useEffect(() => {
+    syncMarkers();
+  }, [syncMarkers]);
 
   useEffect(() => {
     if (!isResolving) {
@@ -73,72 +186,25 @@ export function MapScreen() {
 
   return (
     <View style={styles.root}>
-      <WebView
+      <WebView<object>
         ref={webViewRef}
         style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]}
-        source={{
-          html: `
-            <!DOCTYPE html>
-            <html>
-            <head>
-              <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-              <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-              <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-              <style>
-                body { padding: 0; margin: 0; background-color: #f7f7f7; }
-                html, body, #map { height: 100%; width: 100vw; }
-                .leaflet-control-attribution { display: none !important; }
-              </style>
-            </head>
-            <body>
-              <div id="map"></div>
-              <script>
-                var map = L.map('map', { zoomControl: false }).setView([${center.lat}, ${center.lng}], 14);
-                L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
-                  maxZoom: 19,
-                }).addTo(map);
-
-                // User location dot (blue)
-                var userIcon = L.divIcon({
-                  html: '<div style="background-color: #007AFF; width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 4px rgba(0,0,0,0.5);"></div>',
-                  className: '',
-                  iconSize: [22, 22],
-                  iconAnchor: [11, 11]
-                });
-                window.userMarker = L.marker([${center.lat}, ${center.lng}], { icon: userIcon, zIndexOffset: 1000 }).addTo(map);
-
-                var places = ${JSON.stringify(places)};
-                places.forEach(function(place) {
-                  var marker = L.marker([place.lat, place.lng]).addTo(map);
-                  marker.on('click', function() {
-                    window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'select', id: place.id }));
-                  });
-                });
-
-                map.on('click', function() {
-                  window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'deselect' }));
-                });
-
-                map.on('contextmenu', function(e) {
-                  window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'longpress', lat: e.latlng.lat, lng: e.latlng.lng }));
-                });
-              </script>
-            </body>
-            </html>
-          `,
-        }}
-        onMessage={(event) => {
+        source={{ html: mapHtml }}
+        onLoadEnd={syncMarkers}
+        onMessage={(event: WebViewMessageEvent) => {
           try {
             const data = JSON.parse(event.nativeEvent.data);
             if (data.type === 'select') {
-              const place = places.find(p => p.id === data.id);
+              const place = places.find((p) => p.id === data.id);
               if (place) setSelected(place);
             } else if (data.type === 'deselect') {
               setSelected(null);
             } else if (data.type === 'longpress') {
               override(data.lat, data.lng);
             }
-          } catch (e) {}
+          } catch {
+            // Ignore malformed messages from WebView content.
+          }
         }}
       />
 

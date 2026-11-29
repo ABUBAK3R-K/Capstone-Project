@@ -99,6 +99,11 @@ def test_unknown_place_is_404(client):
     assert client.get("/recommendations", params={"place_id": "nope"}).status_code == 404
 
 
+@pytest.mark.parametrize("bad_limit", [0, -1, 51])
+def test_recommendations_limit_bounds_422(client, bad_limit):
+    assert client.get("/recommendations", params={"place_id": PLACE_A, "limit": bad_limit}).status_code == 422
+
+
 # ─── /recommendations/refresh ───────────────────────────────────────────────
 
 

@@ -217,6 +217,31 @@ describe('businesses', () => {
     await expect(fetchActiveBusinessServices('b1')).resolves.toEqual([]);
     await expect(setServiceActive('s1', false)).resolves.toBeUndefined();
   });
+
+  it('rejects non-numeric price or invalid appointment duration before hitting Supabase', async () => {
+    await expect(
+      createBusinessService({
+        businessId: 'b1',
+        name: 'Cut',
+        description: '',
+        price: '12abc',
+        serviceType: 'order',
+        durationMinutes: '',
+      }),
+    ).rejects.toThrow('Price must be a valid non-negative number.');
+
+    await expect(
+      createBusinessService({
+        businessId: 'b1',
+        name: 'Cut',
+        description: '',
+        price: '10',
+        serviceType: 'appointment',
+        durationMinutes: '-5',
+      }),
+    ).rejects.toThrow('Duration must be a positive whole number of minutes.');
+    expect(from).not.toHaveBeenCalled();
+  });
 });
 
 // ─── bookings reads ─────────────────────────────────────────────────────────

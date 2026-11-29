@@ -169,7 +169,7 @@ export function SearchScreen() {
                   </Text>
                   <Button label="Add a place" variant="secondary" size="sm" icon="add" onPress={() => addPlace(trimmed)} />
                 </View>
-              ) : null
+              ) : undefined
             }
           />
         </Animated.View>

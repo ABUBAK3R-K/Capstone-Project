@@ -189,18 +189,31 @@ export interface UpsertServiceInput {
 }
 
 export async function createBusinessService(input: UpsertServiceInput): Promise<BusinessService> {
+  const rawPrice = input.price.trim();
+  const parsedPrice = rawPrice ? Number(rawPrice) : null;
+  if (parsedPrice !== null && (!Number.isFinite(parsedPrice) || parsedPrice < 0)) {
+    throw new Error('Price must be a valid non-negative number.');
+  }
+
+  const rawDuration = input.durationMinutes.trim();
+  const parsedDuration =
+    input.serviceType === 'appointment' && rawDuration ? Number(rawDuration) : null;
+  if (
+    parsedDuration !== null &&
+    (!Number.isInteger(parsedDuration) || parsedDuration <= 0)
+  ) {
+    throw new Error('Duration must be a positive whole number of minutes.');
+  }
+
   const { data, error } = await supabase
     .from('business_services')
     .insert({
       business_id: input.businessId,
       name: input.name.trim(),
       description: input.description.trim() || null,
-      price: input.price.trim() ? Number(input.price) : null,
+      price: parsedPrice,
       service_type: input.serviceType,
-      duration_minutes:
-        input.serviceType === 'appointment' && input.durationMinutes.trim()
-          ? Number(input.durationMinutes)
-          : null,
+      duration_minutes: parsedDuration,
     })
     .select('*')
     .single();

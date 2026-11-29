@@ -105,7 +105,7 @@ export function BookingFlowScreen() {
             <TextInput
               value={dateText}
               onChangeText={setDateText}
-              placeholder="2026-09-25"
+              placeholder="2026-12-15"
               placeholderTextColor={palette.inkFaint}
               style={styles.input}
             />
@@ -160,10 +160,22 @@ export function BookingFlowScreen() {
 }
 
 function parseRequestedTime(dateText: string, timeText: string): string | null {
-  const match = /^\d{4}-\d{2}-\d{2}$/.test(dateText.trim()) && /^\d{2}:\d{2}$/.test(timeText.trim());
-  if (!match) return null;
-  const iso = new Date(`${dateText.trim()}T${timeText.trim()}:00`);
-  return Number.isNaN(iso.getTime()) ? null : iso.toISOString();
+  const d = dateText.trim();
+  const t = timeText.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !/^\d{2}:\d{2}$/.test(t)) return null;
+  const [year, month, day] = d.split('-').map(Number);
+  const [hour, minute] = t.split(':').map(Number);
+  if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59) return null;
+  const parsed = new Date(year, month - 1, day, hour, minute, 0, 0);
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    parsed.getFullYear() !== year ||
+    parsed.getMonth() !== month - 1 ||
+    parsed.getDate() !== day
+  ) {
+    return null;
+  }
+  return parsed.toISOString();
 }
 
 const styles = StyleSheet.create({

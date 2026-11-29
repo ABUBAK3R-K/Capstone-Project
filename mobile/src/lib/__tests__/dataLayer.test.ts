@@ -52,7 +52,7 @@ describe('interactions', () => {
   it('never lets a failed passive view escape logInteraction', async () => {
     expectQueries(mockQuery({ error: { message: 'offline' } }));
     expect(() => logInteraction('u', 'p')).not.toThrow();
-    await new Promise((resolve) => setImmediate(resolve)); // let the rejection settle unhandled-free
+    await new Promise<void>((resolve) => setImmediate(() => resolve())); // let the rejection settle unhandled-free
   });
 
   it('derives saved/visited from the user’s own favorite/visit rows', async () => {
@@ -224,7 +224,7 @@ describe('removeBusinessService', () => {
 describe('fetchSimilarPlaces', () => {
   const fetchMock = jest.fn();
   beforeEach(() => {
-    global.fetch = fetchMock as unknown as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
   });
 
   it('returns the recommendations list', async () => {

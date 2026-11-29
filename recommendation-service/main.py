@@ -4,10 +4,11 @@ import logging
 from contextlib import asynccontextmanager, suppress
 from typing import Literal
 from uuid import UUID
-from fastapi import FastAPI, Depends, HTTPException
+from fastapi import FastAPI, Depends, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
@@ -174,10 +175,13 @@ def log_interaction(
         )
 
         return {"status": "ok"}
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=404, detail="Place not found.")
     except Exception as e:
         db.rollback()
         logger.error(f"Failed to log interaction: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Failed to log interaction.")
 
 
 @app.get("/interactions/stats")
@@ -213,7 +217,11 @@ def interaction_stats(db: Session = Depends(get_db)):
 
 
 @app.get("/recommendations")
-def get_recommendations(place_id: str, limit: int = 10, db: Session = Depends(get_db)):
+def get_recommendations(
+    place_id: str,
+    limit: int = Query(default=10, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
     """
     Get top-N similar places for a given place_id.
     Returns fully hydrated place data with scoring path info.
