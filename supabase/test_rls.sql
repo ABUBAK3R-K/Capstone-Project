@@ -525,6 +525,21 @@ begin
 end $$;
 
 -- ════════════════════════════════════════════════════════════════════════
+-- New booking retries are rejected while the appointment remains active.
+set local role authenticated;
+select public._rls_test_login('a0000000-0000-0000-0000-000000000001');
+do $$
+begin
+  insert into public.bookings(business_id,customer_id,service_id,service_type,requested_time)
+  values ('b0000000-0000-0000-0000-000000000001',auth.uid(),'c0000000-0000-0000-0000-000000000001','appointment',now()+interval '90 days');
+  begin
+    insert into public.bookings(business_id,customer_id,service_id,service_type,requested_time)
+    values ('b0000000-0000-0000-0000-000000000001',auth.uid(),'c0000000-0000-0000-0000-000000000001','appointment',now()+interval '90 days');
+    raise exception 'FAIL: duplicate appointment';
+  exception when unique_violation then null;
+  end;
+end $$;
+
 -- 7. Delisting a business that has interaction history (009)
 -- ════════════════════════════════════════════════════════════════════════
 

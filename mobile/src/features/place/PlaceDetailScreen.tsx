@@ -147,7 +147,7 @@ export function PlaceDetailScreen() {
 
             <Pressable
               accessibilityRole="button"
-              onPress={() => navigation.navigate('Tabs', { screen: 'Map', params: { focusPlaceId: place.id } })}
+              onPress={() => navigation.navigate('Tabs', { screen: 'Map', params: { focusPlaceId: place.id, focusPlace: place } })}
               style={({ pressed }) => [styles.action, styles.actionSecondary, pressed && styles.pressed]}
             >
               <Ionicons name="map-outline" size={17} color={palette.ink} />

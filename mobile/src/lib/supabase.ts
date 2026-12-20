@@ -7,8 +7,8 @@ import { env } from './env';
 export const supabase = createClient(env.supabaseUrl, env.supabaseAnonKey, {
   auth: {
     storage: AsyncStorage,
-    autoRefreshToken: true,
-    persistSession: true,
+    autoRefreshToken: !env.evaluator,
+    persistSession: !env.evaluator,
     // React Native has no URL bar, so there is no callback fragment to detect.
     detectSessionInUrl: false,
   },

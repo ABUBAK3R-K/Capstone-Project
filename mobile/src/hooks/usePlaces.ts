@@ -1,3 +1,4 @@
+import { useAuth } from '@/providers/AuthProvider';
 import { useMemo } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -96,7 +97,7 @@ export function usePlaceMarks(userId: string | undefined, placeId: string) {
   return useQuery({
     queryKey: ['place-marks', userId, placeId],
     queryFn: () => fetchPlaceMarks(userId!, placeId),
-    enabled: Boolean(userId),
+    enabled: Boolean(userId && placeId),
     staleTime: 5 * 60 * 1000,
   });
 }
@@ -122,6 +123,7 @@ export function useMarkPlace(userId: string | undefined, placeId: string) {
       });
       return { previous };
     },
+    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['saved', userId] }); },
     onError: (_error, _type, context) => {
       queryClient.setQueryData(key, context?.previous);
     },
@@ -140,8 +142,9 @@ export function useSimilarPlaces(placeId: string | undefined, enabled = true) {
 
 /** Reports the user is allowed to see, annotated with distance from `center`. */
 export function useNearbyReports(center: LatLng, enabled = true) {
+  const {user} = useAuth();
   const query = useQuery({
-    queryKey: ['visible-reports'],
+    queryKey: ['visible-reports',user?.id],
     queryFn: () => fetchVisibleReports(20),
     enabled,
     staleTime: 60 * 1000,

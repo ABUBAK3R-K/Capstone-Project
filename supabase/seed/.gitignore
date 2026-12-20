@@ -1,0 +1,4 @@
+bhatkal-*.parquet
+bhatkal-review-boundary.geojson
+raw-*.json
+overture-review.csv

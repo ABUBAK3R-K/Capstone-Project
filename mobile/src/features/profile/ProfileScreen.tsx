@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+import { Research } from '../map/Research';
 import { useAuth } from '@/providers/AuthProvider';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
@@ -64,6 +65,7 @@ export function ProfileScreen() {
             </View>
           </Animated.View>
         </LinearGradient>
+        <Research />
 
         {/* ─── Report stats ──────────────────────────────────────────────── */}
         <View style={styles.section}>
@@ -92,6 +94,13 @@ export function ProfileScreen() {
           </View>
         </View>
 
+        {user && reports.map(report=><Card key={report.id}>
+          <Text variant="body">{report.category} · {report.status.replace('_',' ')}</Text>
+          <Text variant="caption">{new Date(report.created_at).toLocaleDateString()} · {report.description}</Text>
+          {report.history?.map((event,i)=><Text key={i} variant="caption">
+            {new Date(event.changed_at).toLocaleString()} · {event.status.replace('_',' ')}
+          </Text>)}
+        </Card>)}
         {/* ─── Bookings ──────────────────────────────────────────────────── */}
         {!isGuest ? (
           <View style={styles.section}>
@@ -147,13 +156,13 @@ export function ProfileScreen() {
             silently degrades a whole screen, and this says which one. */}
         <View style={styles.section}>
           <Text variant="title" weight="bold">
-            Connected services
+            Service configuration
           </Text>
           <Card padded={false} style={styles.serviceCard}>
             <ServiceRow label="Supabase" detail="Auth, places and reports" connected />
             <ServiceRow
               label="Recommendations"
-              detail={hasRecommendationService ? 'FastAPI service reachable' : 'EXPO_PUBLIC_RECOMMENDATIONS_URL not set'}
+              detail={hasRecommendationService ? 'FastAPI endpoint configured' : 'EXPO_PUBLIC_RECOMMENDATIONS_URL not set'}
               connected={hasRecommendationService}
             />
             <ServiceRow

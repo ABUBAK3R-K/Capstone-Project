@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useEffect } from 'react';
 
-import { HomeScreen } from '@/features/home/HomeScreen';
+import { SavedScreen } from '@/features/map/SavedScreen';
 import { MapScreen } from '@/features/map/MapScreen';
 import { ReportScreen } from '@/features/report/ReportScreen';
 import { ProfileScreen } from '@/features/profile/ProfileScreen';
@@ -15,7 +15,7 @@ import type { TabParamList } from './types';
 const Tab = createBottomTabNavigator<TabParamList>();
 
 const ICONS: Record<keyof TabParamList, { active: keyof typeof Ionicons.glyphMap; idle: keyof typeof Ionicons.glyphMap }> = {
-  Home: { active: 'compass', idle: 'compass-outline' },
+  Home: { active: 'bookmark', idle: 'bookmark-outline' },
   Map: { active: 'map', idle: 'map-outline' },
   Report: { active: 'camera', idle: 'camera-outline' },
   Profile: { active: 'person-circle', idle: 'person-circle-outline' },
@@ -51,7 +51,7 @@ function TabIcon({ name, focused }: { name: keyof TabParamList; focused: boolean
         />
       </Animated.View>
       <Text variant="caption" weight="semibold" tone={focused ? 'primary' : 'faint'} style={styles.tabLabel}>
-        {name}
+        {name === 'Home' ? 'Saved' : name === 'Map' ? 'Explore' : name}
       </Text>
       <Animated.View style={[styles.pip, pipStyle]} />
     </View>
@@ -70,8 +70,8 @@ export function TabNavigator() {
         tabBarIcon: ({ focused }) => <TabIcon name={route.name} focused={focused} />,
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Map" component={MapScreen} />
+      <Tab.Screen name="Home" component={SavedScreen} />
       <Tab.Screen name="Report" component={ReportScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>

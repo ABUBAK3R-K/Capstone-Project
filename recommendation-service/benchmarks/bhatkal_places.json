@@ -1,0 +1,432 @@
+[
+  {
+    "id": "node/1709841585",
+    "osm_id": "node/1709841585",
+    "name": "Anjuman Engineering College",
+    "category": "Public Services",
+    "subcategory": "college",
+    "description": "Anjuman Engineering College (Public Services - college)",
+    "lat": 13.9972679,
+    "lon": 74.5575274
+  },
+  {
+    "id": "node/1710901872",
+    "osm_id": "node/1710901872",
+    "name": "Anjuman Engineering College Hostel",
+    "category": "Tourism",
+    "subcategory": "hostel",
+    "description": "Anjuman Engineering College Hostel (Tourism - hostel)",
+    "lat": 13.9955804,
+    "lon": 74.5565464
+  },
+  {
+    "id": "node/1722528728",
+    "osm_id": "node/1722528728",
+    "name": "Noor Masjid",
+    "category": "Religious",
+    "subcategory": "muslim",
+    "description": "Noor Masjid (Religious - muslim)",
+    "lat": 13.9938552,
+    "lon": 74.5502137
+  },
+  {
+    "id": "node/1722528729",
+    "osm_id": "node/1722528729",
+    "name": "KSRTC Bus Station",
+    "category": "Public Services",
+    "subcategory": "bus_station",
+    "description": "KSRTC Bus Station (Public Services - bus_station)",
+    "lat": 13.994226,
+    "lon": 74.5498678
+  },
+  {
+    "id": "node/1724884651",
+    "osm_id": "node/1724884651",
+    "name": "UGC Staff Hostel - AEC",
+    "category": "Tourism",
+    "subcategory": "hostel",
+    "description": "UGC Staff Hostel - AEC (Tourism - hostel)",
+    "lat": 13.9936232,
+    "lon": 74.5541934
+  },
+  {
+    "id": "node/1724884716",
+    "osm_id": "node/1724884716",
+    "name": "Anjuman Degree and PG Centre",
+    "category": "Public Services",
+    "subcategory": "college",
+    "description": "Anjuman Degree and PG Centre (Public Services - college)",
+    "lat": 13.9959537,
+    "lon": 74.555074
+  },
+  {
+    "id": "node/1724886352",
+    "osm_id": "node/1724886352",
+    "name": "AEC reference room",
+    "category": "Public Services",
+    "subcategory": "library",
+    "description": "AEC reference room (Public Services - library)",
+    "lat": 13.9976131,
+    "lon": 74.5575228
+  },
+  {
+    "id": "node/1724886750",
+    "osm_id": "node/1724886750",
+    "name": "AEC CS LAB",
+    "category": "Public Services",
+    "subcategory": "research_institute",
+    "description": "AEC CS LAB (Public Services - research_institute)",
+    "lat": 13.9968057,
+    "lon": 74.5577131
+  },
+  {
+    "id": "node/2458030293",
+    "osm_id": "node/2458030293",
+    "name": "Sri Durga Parameshwari Temple",
+    "category": "Religious",
+    "subcategory": "hindu",
+    "description": "Sri Durga Parameshwari Temple (Religious - hindu)",
+    "lat": 14.0133937,
+    "lon": 74.5576939
+  },
+  {
+    "id": "node/5029475666",
+    "osm_id": "node/5029475666",
+    "name": "Huli De Vana",
+    "category": "Shops",
+    "subcategory": "farm",
+    "description": "Huli De Vana (Shops - farm)",
+    "lat": 14.0368423,
+    "lon": 74.5454102
+  },
+  {
+    "id": "node/5029520912",
+    "osm_id": "node/5029520912",
+    "name": "Huli De Vana",
+    "category": "Shops",
+    "subcategory": "farm",
+    "description": "Huli De Vana (Shops - farm)",
+    "lat": 14.036842,
+    "lon": 74.5454114
+  },
+  {
+    "id": "node/5239586024",
+    "osm_id": "node/5239586024",
+    "name": "Hotel Kola paradise",
+    "category": "Tourism",
+    "subcategory": "motel",
+    "description": "Hotel Kola paradise (Tourism - motel)",
+    "lat": 13.995621,
+    "lon": 74.5502581
+  },
+  {
+    "id": "node/6188291312",
+    "osm_id": "node/6188291312",
+    "name": "Heble Health Subcentre, Tenginagundi",
+    "category": "Public Services",
+    "subcategory": "clinic",
+    "description": "Heble Health Subcentre, Tenginagundi (Public Services - clinic)",
+    "lat": 14.0188387,
+    "lon": 74.5105038
+  },
+  {
+    "id": "node/6188291313",
+    "osm_id": "node/6188291313",
+    "name": "Jali Health Subcentre",
+    "category": "Public Services",
+    "subcategory": "clinic",
+    "description": "Jali Health Subcentre (Public Services - clinic)",
+    "lat": 13.9976253,
+    "lon": 74.5215431
+  },
+  {
+    "id": "node/6188291314",
+    "osm_id": "node/6188291314",
+    "name": "Mavinkurve Health Subcentre",
+    "category": "Public Services",
+    "subcategory": "clinic",
+    "description": "Mavinkurve Health Subcentre (Public Services - clinic)",
+    "lat": 13.9687,
+    "lon": 74.5339
+  },
+  {
+    "id": "node/6188291315",
+    "osm_id": "node/6188291315",
+    "name": "Government Hospital, Belke",
+    "category": "Public Services",
+    "subcategory": "hospital",
+    "description": "Government Hospital, Belke (Public Services - hospital)",
+    "lat": 13.9564104,
+    "lon": 74.5797825
+  },
+  {
+    "id": "node/6188291316",
+    "osm_id": "node/6188291316",
+    "name": "Belke Health subcentre",
+    "category": "Public Services",
+    "subcategory": "clinic",
+    "description": "Belke Health subcentre (Public Services - clinic)",
+    "lat": 13.956813,
+    "lon": 74.5801148
+  },
+  {
+    "id": "node/6188608672",
+    "osm_id": "node/6188608672",
+    "name": "Mundalli Health Subcentre",
+    "category": "Public Services",
+    "subcategory": "clinic",
+    "description": "Mundalli Health Subcentre (Public Services - clinic)",
+    "lat": 13.9714356,
+    "lon": 74.5532307
+  },
+  {
+    "id": "node/6188608673",
+    "osm_id": "node/6188608673",
+    "name": "Kotkhanda Health Subcentre",
+    "category": "Public Services",
+    "subcategory": "clinic",
+    "description": "Kotkhanda Health Subcentre (Public Services - clinic)",
+    "lat": 14.0206582,
+    "lon": 74.595627
+  },
+  {
+    "id": "node/6188608674",
+    "osm_id": "node/6188608674",
+    "name": "Shirali Community Health Centre",
+    "category": "Public Services",
+    "subcategory": "clinic",
+    "description": "Shirali Community Health Centre (Public Services - clinic)",
+    "lat": 14.0356586,
+    "lon": 74.5286831
+  },
+  {
+    "id": "node/6190470722",
+    "osm_id": "node/6190470722",
+    "name": "Health Subcentre",
+    "category": "Public Services",
+    "subcategory": "clinic",
+    "description": "Health Subcentre (Public Services - clinic)",
+    "lat": 13.975958,
+    "lon": 74.5673847
+  },
+  {
+    "id": "node/6218217656",
+    "osm_id": "node/6218217656",
+    "name": "Anjuman IM and CA",
+    "category": "Public Services",
+    "subcategory": "college",
+    "description": "Anjuman IM and CA (Public Services - college)",
+    "lat": 13.9991713,
+    "lon": 74.5555186
+  },
+  {
+    "id": "node/7202876261",
+    "osm_id": "node/7202876261",
+    "name": "Government Hospital, Shirali",
+    "category": "Public Services",
+    "subcategory": "hospital",
+    "description": "Government Hospital, Shirali (Public Services - hospital)",
+    "lat": 14.0353487,
+    "lon": 74.5288686
+  },
+  {
+    "id": "node/7762441177",
+    "osm_id": "node/7762441177",
+    "name": "ICON Designer Boutique",
+    "category": "Shops",
+    "subcategory": "clothes",
+    "description": "ICON Designer Boutique (Shops - clothes)",
+    "lat": 13.9851749,
+    "lon": 74.5547197
+  },
+  {
+    "id": "node/8007733599",
+    "osm_id": "node/8007733599",
+    "name": "Cafe Downtown",
+    "category": "Public Services",
+    "subcategory": "cafe",
+    "description": "Best Shakes in Town!",
+    "lat": 13.9985113,
+    "lon": 74.5380458
+  },
+  {
+    "id": "node/8171395217",
+    "osm_id": "node/8171395217",
+    "name": "Cafe Downtown",
+    "category": "Public Services",
+    "subcategory": "cafe",
+    "description": "Cafe Downtown (Public Services - cafe)",
+    "lat": 13.9988027,
+    "lon": 74.5376113
+  },
+  {
+    "id": "node/8187931477",
+    "osm_id": "node/8187931477",
+    "name": "Vijaya Bank ATM",
+    "category": "Public Services",
+    "subcategory": "atm",
+    "description": "Vijaya Bank ATM (Public Services - atm)",
+    "lat": 14.027562,
+    "lon": 74.5288585
+  },
+  {
+    "id": "node/8187960528",
+    "osm_id": "node/8187960528",
+    "name": "Vijaya Bank",
+    "category": "Public Services",
+    "subcategory": "bank",
+    "description": "Vijaya Bank (Public Services - bank)",
+    "lat": 14.031733,
+    "lon": 74.5272485
+  },
+  {
+    "id": "node/8187960556",
+    "osm_id": "node/8187960556",
+    "name": "Axis Bank",
+    "category": "Public Services",
+    "subcategory": "bank",
+    "description": "Axis Bank (Public Services - bank)",
+    "lat": 13.997804,
+    "lon": 74.540169
+  },
+  {
+    "id": "node/8187960558",
+    "osm_id": "node/8187960558",
+    "name": "Union Bank of India",
+    "category": "Public Services",
+    "subcategory": "bank",
+    "description": "Union Bank of India (Public Services - bank)",
+    "lat": 13.9977991,
+    "lon": 74.547074
+  },
+  {
+    "id": "node/8187960570",
+    "osm_id": "node/8187960570",
+    "name": "ICICI Bank",
+    "category": "Public Services",
+    "subcategory": "bank",
+    "description": "ICICI Bank (Public Services - bank)",
+    "lat": 13.9890599,
+    "lon": 74.5657064
+  },
+  {
+    "id": "node/8188054773",
+    "osm_id": "node/8188054773",
+    "name": "Lazeezo Fast Food & Chinese Cuisines",
+    "category": "Public Services",
+    "subcategory": "restaurant",
+    "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+    "lat": 14.0068096,
+    "lon": 74.5358617
+  },
+  {
+    "id": "node/8188054799",
+    "osm_id": "node/8188054799",
+    "name": "Mamu Chicken Bhatkal",
+    "category": "Public Services",
+    "subcategory": "restaurant",
+    "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+    "lat": 13.9850722,
+    "lon": 74.5551354
+  },
+  {
+    "id": "node/8196826024",
+    "osm_id": "node/8196826024",
+    "name": "Sree Mahasati Store And Tea Hotel",
+    "category": "Tourism",
+    "subcategory": "hotel",
+    "description": "Sree Mahasati Store And Tea Hotel (Tourism - hotel)",
+    "lat": 13.9631174,
+    "lon": 74.5766833
+  },
+  {
+    "id": "node/8196835308",
+    "osm_id": "node/8196835308",
+    "name": "Juma Masjid",
+    "category": "Religious",
+    "subcategory": "muslim",
+    "description": "Juma Masjid (Religious - muslim)",
+    "lat": 14.0215198,
+    "lon": 74.5036903
+  },
+  {
+    "id": "node/8196835372",
+    "osm_id": "node/8196835372",
+    "name": "Masjid Alfalah",
+    "category": "Religious",
+    "subcategory": "muslim",
+    "description": "Masjid Alfalah (Religious - muslim)",
+    "lat": 13.96354,
+    "lon": 74.540506
+  },
+  {
+    "id": "node/11034089551",
+    "osm_id": "node/11034089551",
+    "name": "Sirsi Coop Bank",
+    "category": "Public Services",
+    "subcategory": "bank",
+    "description": "Sirsi Coop Bank (Public Services - bank)",
+    "lat": 14.0283238,
+    "lon": 74.5284897
+  },
+  {
+    "id": "node/11034119588",
+    "osm_id": "node/11034119588",
+    "name": "Canara Bank",
+    "category": "Public Services",
+    "subcategory": "bank",
+    "description": "Canara Bank (Public Services - bank)",
+    "lat": 14.0304784,
+    "lon": 74.5279859
+  },
+  {
+    "id": "node/11034261222",
+    "osm_id": "node/11034261222",
+    "name": "Bharatgas",
+    "category": "Shops",
+    "subcategory": "gas",
+    "description": "Bharatgas (Shops - gas)",
+    "lat": 13.9903265,
+    "lon": 74.5612368
+  },
+  {
+    "id": "node/11034261586",
+    "osm_id": "node/11034261586",
+    "name": "Indian Oil",
+    "category": "Public Services",
+    "subcategory": "fuel",
+    "description": "Indian Oil (Public Services - fuel)",
+    "lat": 13.9922581,
+    "lon": 74.5588612
+  },
+  {
+    "id": "way/250504730",
+    "osm_id": "way/250504730",
+    "name": "Temple",
+    "category": "Religious",
+    "subcategory": "hindu",
+    "description": "Temple (Religious - hindu)",
+    "lat": 14.0275265,
+    "lon": 74.5964585
+  },
+  {
+    "id": "way/339524437",
+    "osm_id": "way/339524437",
+    "name": "Noor Masjid",
+    "category": "Religious",
+    "subcategory": "muslim",
+    "description": "Noor Masjid (Religious - muslim)",
+    "lat": 13.993833,
+    "lon": 74.5502063
+  },
+  {
+    "id": "way/457657534",
+    "osm_id": "way/457657534",
+    "name": "Holy Cross Church",
+    "category": "Religious",
+    "subcategory": "christian",
+    "description": "Holy Cross Church (Religious - christian)",
+    "lat": 14.0451279,
+    "lon": 74.501506
+  }
+]

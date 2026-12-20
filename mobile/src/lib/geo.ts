@@ -3,8 +3,8 @@ export interface LatLng {
   lng: number;
 }
 
-/** Bengaluru city centre — the fallback whenever device location is unavailable. */
-export const FALLBACK_CENTER: LatLng = { lat: 12.9716, lng: 77.5946 };
+/** Bhatkal city centre — the fallback whenever device location is unavailable. */
+export const FALLBACK_CENTER: LatLng = { lat: 13.98736, lng: 74.55441 };
 
 const EARTH_RADIUS_M = 6_371_000;
 

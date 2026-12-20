@@ -38,7 +38,16 @@ def require_auth() -> bool:
         return True
 
     if st.session_state.get("authenticated"):
-        return True
+        try:
+            client = st.session_state["client"]
+            uid = client.auth.get_user().user.id
+            profile = client.table("profiles").select("role").eq("id", uid).single().execute()
+            if profile.data["role"] in ("authority", "admin"):
+                return True
+        except Exception:
+            pass
+        st.session_state.clear()
+        st.warning("Session expired or access unavailable. Sign in again.")
 
     st.title("🔐 Admin Dashboard Login")
     st.caption("Only users with 'authority' or 'admin' role can access this dashboard.")
@@ -67,6 +76,7 @@ def require_auth() -> bool:
 
             if row and row[0] in ("authority", "admin"):
                 st.session_state["authenticated"] = True
+                st.session_state["client"] = sb
                 st.session_state["user_email"] = email
                 st.session_state["user_role"] = row[0]
                 st.rerun()

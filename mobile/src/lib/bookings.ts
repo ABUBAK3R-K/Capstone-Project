@@ -7,7 +7,7 @@ import type { Booking, BookingStatus, BusinessService } from '@/types/business';
  * so a small local generator avoids adding a dependency for this alone
  * (same reasoning as the manual base64 decoder in lib/reports.ts).
  */
-function generateGroupId(): string {
+export function generateGroupId(): string {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
     const random = (Math.random() * 16) | 0;
     const value = char === 'x' ? random : (random & 0x3) | 0x8;
@@ -90,6 +90,7 @@ export interface OrderLine {
 }
 
 export interface SubmitOrderInput {
+  groupId?: string;
   businessId: string;
   customerId: string;
   lines: OrderLine[];
@@ -98,7 +99,7 @@ export interface SubmitOrderInput {
 
 /** Submits one row per basket line, sharing an order_group_id so they read as one order. */
 export async function submitOrder(input: SubmitOrderInput): Promise<void> {
-  const orderGroupId = generateGroupId();
+  const orderGroupId = input.groupId ?? generateGroupId();
 
   const { error } = await supabase.from('bookings').insert(
     input.lines.map((line) => ({

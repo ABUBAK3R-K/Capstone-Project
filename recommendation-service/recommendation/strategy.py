@@ -42,6 +42,7 @@ class ContentProximityStrategy(RecommendationStrategy):
         
         results = db.execute(query).fetchall()
         
+        self.coordinates = {str(r.id): (r.lat, r.lon) for r in results}
         if not results:
             return [], np.array([])
 

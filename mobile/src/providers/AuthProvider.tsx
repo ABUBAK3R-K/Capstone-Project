@@ -45,6 +45,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isGuest, setIsGuest] = useState(Boolean(env.devSkipAuth));
 
   useEffect(() => {
+    if (env.evaluator) {
+      setInitializing(false);
+      return;
+    }
     let active = true;
 
     supabase.auth.getSession().then(({ data }) => {

@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 import { toGeoJsonPoint, type LatLng } from './geo';
 
-const BUCKET = 'reports';
+const BUCKET = 'report-private';
 const B64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
 /**
@@ -33,16 +33,16 @@ export function base64ToBytes(base64: string): Uint8Array {
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Uploads a report photo to the public `reports` bucket, retrying transient
+ * Uploads a report photo to the private `report-private` bucket, retrying transient
  * failures. Storage RLS requires an authenticated user
- * (supabase/migrations/003_storage_bucket.sql).
+ * (supabase/migrations/012_explore.sql).
  */
 export async function uploadReportPhoto(
   base64: string,
   userId: string,
   attempts = 3,
 ): Promise<string> {
-  const path = `public/${userId}-${Date.now()}.jpg`;
+  const path = `${userId}/${Date.now()}.jpg`;
   const bytes = base64ToBytes(base64);
 
   let lastError: unknown;
@@ -53,7 +53,7 @@ export async function uploadReportPhoto(
     });
 
     if (!error) {
-      return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+      return BUCKET + "/" + path;
     }
 
     lastError = error;

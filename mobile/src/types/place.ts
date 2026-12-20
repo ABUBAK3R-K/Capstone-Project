@@ -28,6 +28,7 @@ export interface ProblemReport {
   description: string | null;
   photo_url: string | null;
   status: ReportStatus;
+  history?: {status:ReportStatus; changed_at:string}[];
   created_at: string;
   resolved_at: string | null;
   lat: number | null;

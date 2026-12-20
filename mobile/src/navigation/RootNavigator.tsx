@@ -3,6 +3,7 @@ import { NavigationContainer, type Theme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { useAuth } from '@/providers/AuthProvider';
+import { DemoScreen, CataloguePreview } from '@/features/map/MapScreen';
 import { WelcomeScreen } from '@/features/auth/WelcomeScreen';
 import { AuthScreen } from '@/features/auth/AuthScreen';
 import { BusinessAuthScreen } from '@/features/auth/BusinessAuthScreen';
@@ -55,7 +56,7 @@ export function RootNavigator() {
 
   return (
     <NavigationContainer theme={navigationTheme}>
-      <Stack.Navigator
+      <Stack.Navigator key={user?.id ?? String(isGuest)}
         screenOptions={{
           headerShown: false,
           // Slide-from-right on both platforms keeps push/pop feeling identical.
@@ -82,6 +83,8 @@ export function RootNavigator() {
         ) : (
           <>
             <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ animation: 'fade' }} />
+            <Stack.Screen name="CataloguePreview" component={CataloguePreview} />
+            <Stack.Screen name="Demo" component={DemoScreen} />
             <Stack.Screen name="Auth" component={AuthScreen} />
             <Stack.Screen name="BusinessAuth" component={BusinessAuthScreen} />
           </>

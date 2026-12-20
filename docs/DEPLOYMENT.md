@@ -15,11 +15,10 @@ then the mobile app (which needs the services' URLs baked in at build time).
 ## 1. Supabase
 
 1. Create a project, then in **SQL Editor** run every file in `supabase/migrations/`, **in order**
-   (`001_…` through `011_…`).
+   (`001_…` through `012_…`).
 2. Run `supabase/test_rls.sql` in the same editor. It must end with `ALL RLS CHECKS PASSED`; any
    `FAIL: …` names the policy that is wrong. It rolls itself back, so it is safe on a live project.
-3. Edit the email at the bottom of `006_profile_provisioning.sql` (or run the `update profiles set
-   role = 'authority' …` statement yourself) so at least one account can sign in to the dashboard.
+3. After signup, verify the dashboard operator’s UUID in Supabase Auth. Grant the authority role only to that specific profile by ID with operator approval.
 4. Seed places (optional): `supabase/seed/README.md`.
 5. Collect, from **Project Settings**:
    - **API → Project URL** and **anon public key** → mobile app, recommendation service, dashboard.

@@ -42,13 +42,13 @@ def advance_status(report_id, current_status):
         cur = conn.cursor()
         if new_status == 'fixed':
             cur.execute(
-                "UPDATE problem_reports SET status = %s, resolved_at = NOW() WHERE id = %s",
-                (new_status, report_id)
+                "UPDATE problem_reports SET status = %s, resolved_at = NOW() WHERE id = %s AND status = %s",
+                (new_status, report_id, current_status)
             )
         else:
             cur.execute(
-                "UPDATE problem_reports SET status = %s WHERE id = %s",
-                (new_status, report_id)
+                "UPDATE problem_reports SET status = %s WHERE id = %s AND status = %s",
+                (new_status, report_id, current_status)
             )
         conn.commit()
         cur.close()
@@ -143,7 +143,14 @@ for idx, row in filtered_df.iterrows():
             st.write(f"**Coordinates:** {coords_text}")
             if pd.notna(row.get('resolved_at')):
                 st.write(f"**Resolved at:** {row['resolved_at'].strftime('%Y-%m-%d %H:%M')}")
-            if is_http_url(row['photo_url']):
+            photo = str(row['photo_url'])
+            if photo.startswith("report-private/"):
+                try:
+                    data = st.session_state["client"].storage.from_("report-private").download(photo.split("/",1)[1])
+                    st.image(data, width=300)
+                except Exception:
+                    st.warning("Private photo unavailable. Check your session.")
+            elif is_http_url(row['photo_url']):
                 st.image(row['photo_url'], width=300)
 
         with cols[1]:

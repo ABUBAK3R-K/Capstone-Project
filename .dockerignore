@@ -1,0 +1,11 @@
+**
+!recommendation-service/
+!recommendation-service/*.py
+!recommendation-service/requirements.txt
+!recommendation-service/recommendation/
+!recommendation-service/recommendation/*.py
+!supabase/
+!supabase/migrations/
+!supabase/migrations/*.sql
+!supabase/seed/
+!supabase/seed/bhatkal-taluk-200.csv

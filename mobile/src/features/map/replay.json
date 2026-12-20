@@ -1,0 +1,1481 @@
+{
+  "generated": "2026-12-20T10:21:38.758824+00:00",
+  "places": [
+    {
+      "id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+      "name": "KSRTC Bus Station",
+      "category": "Transport",
+      "subcategory": "bus_station",
+      "description": "KSRTC Bus Station (Public Services - bus_station)",
+      "lat": 13.994226,
+      "lon": 74.5498678,
+      "lng": 74.5498678,
+      "address": null,
+      "images": [],
+      "source": "OSM"
+    },
+    {
+      "id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+      "name": "Hotel Kola paradise",
+      "category": "Lodging",
+      "subcategory": "motel",
+      "description": "Hotel Kola paradise (Tourism - motel)",
+      "lat": 13.995621,
+      "lon": 74.5502581,
+      "lng": 74.5502581,
+      "address": null,
+      "images": [],
+      "source": "OSM"
+    },
+    {
+      "id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+      "name": "ICON Designer Boutique",
+      "category": "Shops",
+      "subcategory": "clothes",
+      "description": "ICON Designer Boutique (Shops - clothes)",
+      "lat": 13.9851749,
+      "lon": 74.5547197,
+      "lng": 74.5547197,
+      "address": null,
+      "images": [],
+      "source": "OSM"
+    },
+    {
+      "id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+      "name": "Lazeezo Fast Food & Chinese Cuisines",
+      "category": "Food",
+      "subcategory": "restaurant",
+      "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+      "lat": 14.0068096,
+      "lon": 74.5358617,
+      "lng": 74.5358617,
+      "address": null,
+      "images": [],
+      "source": "OSM"
+    },
+    {
+      "id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+      "name": "Mamu Chicken Bhatkal",
+      "category": "Food",
+      "subcategory": "restaurant",
+      "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+      "lat": 13.9850722,
+      "lon": 74.5551354,
+      "lng": 74.5551354,
+      "address": null,
+      "images": [],
+      "source": "OSM"
+    },
+    {
+      "id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+      "name": "Indian Oil",
+      "category": "Services",
+      "subcategory": "fuel",
+      "description": "Indian Oil (Public Services - fuel)",
+      "lat": 13.9922581,
+      "lon": 74.5588612,
+      "lng": 74.5588612,
+      "address": null,
+      "images": [],
+      "source": "OSM"
+    }
+  ],
+  "cold": {
+    "8cbd1432-548d-5332-bfea-de5112fabdfc": {
+      "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.2768,
+          "scoring_path": "content_only",
+          "distance_m": 161,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.2724,
+          "scoring_path": "content_only",
+          "distance_m": 995,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.2303,
+          "scoring_path": "content_only",
+          "distance_m": 1166,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.1701,
+          "scoring_path": "content_only",
+          "distance_m": 1134,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.1597,
+          "scoring_path": "content_only",
+          "distance_m": 2059,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "inactive",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:38.769738+00:00"
+    },
+    "80dd0e72-53ce-5f50-b419-fedeb47a5d1d": {
+      "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.2768,
+          "scoring_path": "content_only",
+          "distance_m": 161,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.1819,
+          "scoring_path": "content_only",
+          "distance_m": 1001,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.16,
+          "scoring_path": "content_only",
+          "distance_m": 1257,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.1577,
+          "scoring_path": "content_only",
+          "distance_m": 1286,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.1109,
+          "scoring_path": "content_only",
+          "distance_m": 1990,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "inactive",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:38.769738+00:00"
+    },
+    "710b2f09-e872-5bfa-92e2-cabc137d9b11": {
+      "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.2931,
+          "scoring_path": "content_only",
+          "distance_m": 46,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.1908,
+          "scoring_path": "content_only",
+          "distance_m": 906,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.1701,
+          "scoring_path": "content_only",
+          "distance_m": 1134,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.16,
+          "scoring_path": "content_only",
+          "distance_m": 1257,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.0621,
+          "scoring_path": "content_only",
+          "distance_m": 3151,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "inactive",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:38.769738+00:00"
+    },
+    "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc": {
+      "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.4539,
+          "scoring_path": "content_only",
+          "distance_m": 3189,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.1597,
+          "scoring_path": "content_only",
+          "distance_m": 2059,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.1518,
+          "scoring_path": "content_only",
+          "distance_m": 2962,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.1109,
+          "scoring_path": "content_only",
+          "distance_m": 1990,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.0621,
+          "scoring_path": "content_only",
+          "distance_m": 3151,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "inactive",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:38.769738+00:00"
+    },
+    "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f": {
+      "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.4539,
+          "scoring_path": "content_only",
+          "distance_m": 3189,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.2931,
+          "scoring_path": "content_only",
+          "distance_m": 46,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.2916,
+          "scoring_path": "content_only",
+          "distance_m": 894,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.2303,
+          "scoring_path": "content_only",
+          "distance_m": 1166,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.1577,
+          "scoring_path": "content_only",
+          "distance_m": 1286,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "inactive",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:38.769738+00:00"
+    },
+    "5cf54088-d137-5a4d-9a43-4ddcf9725f0e": {
+      "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.2916,
+          "scoring_path": "content_only",
+          "distance_m": 894,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.2724,
+          "scoring_path": "content_only",
+          "distance_m": 995,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.1908,
+          "scoring_path": "content_only",
+          "distance_m": 906,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.1819,
+          "scoring_path": "content_only",
+          "distance_m": 1001,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.1518,
+          "scoring_path": "content_only",
+          "distance_m": 2962,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "inactive",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:38.769738+00:00"
+    }
+  },
+  "warm": {
+    "8cbd1432-548d-5332-bfea-de5112fabdfc": {
+      "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+      "scoring_path": "blended",
+      "recommendations": [
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.425,
+          "scoring_path": "blended",
+          "distance_m": 1134,
+          "reason_codes": [
+            "metadata",
+            "distance",
+            "collaborative_blend"
+          ]
+        },
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.3639,
+          "scoring_path": "blended",
+          "distance_m": 2059,
+          "reason_codes": [
+            "metadata",
+            "distance",
+            "collaborative_blend"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.2768,
+          "scoring_path": "content_only",
+          "distance_m": 161,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.2724,
+          "scoring_path": "content_only",
+          "distance_m": 995,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.2303,
+          "scoring_path": "content_only",
+          "distance_m": 1166,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "implicit_als",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:39.233609+00:00"
+    },
+    "80dd0e72-53ce-5f50-b419-fedeb47a5d1d": {
+      "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.2768,
+          "scoring_path": "content_only",
+          "distance_m": 161,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.1819,
+          "scoring_path": "content_only",
+          "distance_m": 1001,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.16,
+          "scoring_path": "content_only",
+          "distance_m": 1257,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.1577,
+          "scoring_path": "content_only",
+          "distance_m": 1286,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.1109,
+          "scoring_path": "content_only",
+          "distance_m": 1990,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "implicit_als",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:39.233609+00:00"
+    },
+    "710b2f09-e872-5bfa-92e2-cabc137d9b11": {
+      "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.2931,
+          "scoring_path": "content_only",
+          "distance_m": 46,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.1908,
+          "scoring_path": "content_only",
+          "distance_m": 906,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.1701,
+          "scoring_path": "content_only",
+          "distance_m": 1134,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.16,
+          "scoring_path": "content_only",
+          "distance_m": 1257,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.0621,
+          "scoring_path": "content_only",
+          "distance_m": 3151,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "implicit_als",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:39.233609+00:00"
+    },
+    "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc": {
+      "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.4539,
+          "scoring_path": "content_only",
+          "distance_m": 3189,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.1597,
+          "scoring_path": "content_only",
+          "distance_m": 2059,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.1518,
+          "scoring_path": "content_only",
+          "distance_m": 2962,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.1109,
+          "scoring_path": "content_only",
+          "distance_m": 1990,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.0621,
+          "scoring_path": "content_only",
+          "distance_m": 3151,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "implicit_als",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:39.233609+00:00"
+    },
+    "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f": {
+      "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.4539,
+          "scoring_path": "content_only",
+          "distance_m": 3189,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.2931,
+          "scoring_path": "content_only",
+          "distance_m": 46,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+          "name": "Indian Oil",
+          "category": "Services",
+          "subcategory": "fuel",
+          "description": "Indian Oil (Public Services - fuel)",
+          "lat": 13.9922581,
+          "lng": 74.5588612,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.2916,
+          "scoring_path": "content_only",
+          "distance_m": 894,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.2303,
+          "scoring_path": "content_only",
+          "distance_m": 1166,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.1577,
+          "scoring_path": "content_only",
+          "distance_m": 1286,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "implicit_als",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:39.233609+00:00"
+    },
+    "5cf54088-d137-5a4d-9a43-4ddcf9725f0e": {
+      "place_id": "5cf54088-d137-5a4d-9a43-4ddcf9725f0e",
+      "scoring_path": "content_only",
+      "recommendations": [
+        {
+          "place_id": "dd2923e4-50a4-5ca3-ac1e-f3dba7e8921f",
+          "name": "Mamu Chicken Bhatkal",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Mamu Chicken Bhatkal (Public Services - restaurant)",
+          "lat": 13.9850722,
+          "lng": 74.5551354,
+          "address": null,
+          "images": [],
+          "rank": 1,
+          "similarity_score": 0.2916,
+          "scoring_path": "content_only",
+          "distance_m": 894,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "8cbd1432-548d-5332-bfea-de5112fabdfc",
+          "name": "KSRTC Bus Station",
+          "category": "Transport",
+          "subcategory": "bus_station",
+          "description": "KSRTC Bus Station (Public Services - bus_station)",
+          "lat": 13.994226,
+          "lng": 74.5498678,
+          "address": null,
+          "images": [],
+          "rank": 2,
+          "similarity_score": 0.2724,
+          "scoring_path": "content_only",
+          "distance_m": 995,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "710b2f09-e872-5bfa-92e2-cabc137d9b11",
+          "name": "ICON Designer Boutique",
+          "category": "Shops",
+          "subcategory": "clothes",
+          "description": "ICON Designer Boutique (Shops - clothes)",
+          "lat": 13.9851749,
+          "lng": 74.5547197,
+          "address": null,
+          "images": [],
+          "rank": 3,
+          "similarity_score": 0.1908,
+          "scoring_path": "content_only",
+          "distance_m": 906,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "80dd0e72-53ce-5f50-b419-fedeb47a5d1d",
+          "name": "Hotel Kola paradise",
+          "category": "Lodging",
+          "subcategory": "motel",
+          "description": "Hotel Kola paradise (Tourism - motel)",
+          "lat": 13.995621,
+          "lng": 74.5502581,
+          "address": null,
+          "images": [],
+          "rank": 4,
+          "similarity_score": 0.1819,
+          "scoring_path": "content_only",
+          "distance_m": 1001,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        },
+        {
+          "place_id": "ffaa2a5e-5bab-5233-812e-fd4ac8dc93cc",
+          "name": "Lazeezo Fast Food & Chinese Cuisines",
+          "category": "Food",
+          "subcategory": "restaurant",
+          "description": "Lazeezo Fast Food & Chinese Cuisines (Public Services - restaurant)",
+          "lat": 14.0068096,
+          "lng": 74.5358617,
+          "address": null,
+          "images": [],
+          "rank": 5,
+          "similarity_score": 0.1518,
+          "scoring_path": "content_only",
+          "distance_m": 2962,
+          "reason_codes": [
+            "metadata",
+            "distance"
+          ]
+        }
+      ],
+      "model": {
+        "strategy": "HybridStrategy",
+        "text_weight": 0.7,
+        "geo_weight": 0.3,
+        "geo_decay_km": 2.0,
+        "blend": 0.5,
+        "normalize_rows": false,
+        "collaborative_backend": "implicit_als",
+        "configured_als": {
+          "factors": 16,
+          "regularization": 0.1,
+          "iterations": 15
+        }
+      },
+      "cache_version": "2026-12-20T10:21:39.233609+00:00"
+    }
+  }
+}

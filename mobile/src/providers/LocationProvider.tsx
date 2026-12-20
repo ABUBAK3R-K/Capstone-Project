@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import * as Location from 'expo-location';
 
 import { FALLBACK_CENTER, type LatLng } from '@/lib/geo';
@@ -27,14 +27,14 @@ const LocationContext = createContext<LocationContextValue | null>(null);
  */
 export function LocationProvider({ children }: { children: React.ReactNode }) {
   const [coords, setCoords] = useState<LatLng | null>(null);
-  const [status, setStatus] = useState<Status>('resolving');
+  const [status, setStatus] = useState<Status>('fallback');
 
   const resolve = useCallback(async () => {
     setStatus('resolving');
     try {
       const { status: permission } = await Location.requestForegroundPermissionsAsync();
       if (permission !== 'granted') {
-        setCoords(FALLBACK_CENTER);
+        setCoords(null);
         setStatus('fallback');
         return;
       }
@@ -45,14 +45,12 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
       setCoords({ lat: position.coords.latitude, lng: position.coords.longitude });
       setStatus('granted');
     } catch {
-      setCoords(FALLBACK_CENTER);
+      setCoords(null);
       setStatus('fallback');
     }
   }, []);
 
-  useEffect(() => {
-    void resolve();
-  }, [resolve]);
+
 
   const value = useMemo<LocationContextValue>(
     () => ({
@@ -63,7 +61,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
       retry: () => void resolve(),
       override: (lat: number, lng: number) => {
         setCoords({ lat, lng });
-        setStatus('granted');
+        setStatus('fallback');
       },
     }),
     [coords, resolve, status],

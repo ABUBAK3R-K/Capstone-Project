@@ -108,21 +108,24 @@ export async function contributePlace(input: ContributePlaceInput): Promise<Plac
  * is decoded client-side; there is no server-side radius filter available here.
  */
 export async function fetchVisibleReports(limit = 20): Promise<ProblemReport[]> {
-  const { data, error } = await supabase
-    .from('problem_reports')
-    .select('id, category, description, photo_url, status, created_at, resolved_at, location')
-    .order('created_at', { ascending: false })
-    .limit(limit);
+  const load = (columns:string) => supabase.from('problem_reports')
+    .select(columns).order('created_at',{ascending:false}).limit(limit);
+  const fields='id, category, description, photo_url, status, created_at, resolved_at, location';
+  const response=await load(fields+', report_status_history(status,changed_at)');
+  // Older installations can still show their current state before migration 012.
+  const {data,error}=response.error?.code==='PGRST200'?await load(fields):response;
 
   if (error) throw error;
 
-  return (data ?? []).map((row) => {
+  const rows = (data ?? []) as unknown as (ProblemReport & {location:unknown;report_status_history?:ProblemReport['history']})[];
+  return rows.map((row) => {
     const point = parsePostgisPoint((row as { location?: unknown }).location);
     return {
       id: row.id as string,
       category: row.category as string | null,
       description: row.description as string | null,
       photo_url: row.photo_url as string | null,
+      history: [...(row.report_status_history??[])].sort((a,b)=>Date.parse(a.changed_at)-Date.parse(b.changed_at)),
       status: (row.status ?? 'reported') as ProblemReport['status'],
       created_at: row.created_at as string,
       resolved_at: row.resolved_at as string | null,

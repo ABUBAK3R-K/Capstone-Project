@@ -1,3 +1,4 @@
+jest.mock('expo-constants', () => ({expoConfig:{}}));
 jest.mock('expo-location', () => ({
   requestForegroundPermissionsAsync: jest.fn(),
   getCurrentPositionAsync: jest.fn(),

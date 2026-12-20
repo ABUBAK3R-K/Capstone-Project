@@ -1,5 +1,9 @@
 # CityGuide — Community-Curated City Guide
 
+[Evaluator APK and production roadmap](docs/PRODUCTION_PLAN.md) · [Local checks and setup](docs/CITYGUIDE_HANDOVER.md)
+
+The Android evaluator profile includes a read-only 200-place Bhatkal taluk preview and two separate research demonstrations. Candidates await local verification.
+
 A city guide app with three jobs:
 
 1. **Discovery** — find local shops, parks, temples and services on a map, search them, and get

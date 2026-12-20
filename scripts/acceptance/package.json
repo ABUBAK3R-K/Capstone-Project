@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-postgis": "0.3.3",
+    "leaflet": "1.9.4",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

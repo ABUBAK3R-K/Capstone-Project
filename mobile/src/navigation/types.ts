@@ -5,7 +5,7 @@ import type { Business, BusinessService } from '@/types/business';
 
 export type TabParamList = {
   Home: undefined;
-  Map: { focusPlaceId?: string; category?: string } | undefined;
+  Map: { focusPlaceId?: string; focusPlace?: Place; category?: string } | undefined;
   Report: { prefillCategory?: string } | undefined;
   Profile: undefined;
 };
@@ -18,6 +18,8 @@ export type BusinessTabParamList = {
 };
 
 export type RootStackParamList = {
+  CataloguePreview: undefined;
+  Demo: undefined;
   Welcome: undefined;
   Auth: undefined;
   BusinessAuth: undefined;

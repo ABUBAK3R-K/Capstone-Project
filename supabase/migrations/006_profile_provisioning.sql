@@ -64,11 +64,4 @@ select
 from auth.users u
 on conflict (id) do nothing;
 
--- 4. Promote an authority account for the dashboard.
---
--- The Streamlit dashboard gates on profiles.role in ('authority','admin'), so
--- until at least one account holds that role it can only run with SKIP_AUTH=true.
--- Change the email here to whoever should own report triage on a fresh project.
-update public.profiles
-set role = 'authority'
-where id = (select id from auth.users where email = 'abubakerkadli82@gmail.com');
+-- Grant dashboard roles separately after verifying the operator’s user ID.

@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+from math import asin, cos, radians, sin, sqrt
 import threading
 from dataclasses import dataclass, field
 
@@ -20,6 +22,10 @@ class SimilarityCache:
     place_ids: list = field(default_factory=list)
     similarity_matrix: np.ndarray = field(default_factory=lambda: np.array([]))
     place_index_map: dict = field(default_factory=dict)
+    coordinates: dict = field(default_factory=dict)
+    factors: frozenset | None = None
+    version: str = ""
+    model: dict = field(default_factory=dict)
     scoring_paths: dict = field(default_factory=dict)
 
 
@@ -27,6 +33,8 @@ class SimilarityCache:
 class SimilarPlacesResult:
     recommendations: list
     scoring_path: str
+    version: str = ""
+    model: dict = field(default_factory=dict)
 
 
 class RecommendationService:
@@ -61,12 +69,31 @@ class RecommendationService:
             # build; snapshot it alongside the matrix it describes.
             scoring_paths = dict(getattr(self.strategy, "scoring_paths", {}) or {})
 
-        self._cache = SimilarityCache(
-            place_ids=list(place_ids),
-            similarity_matrix=sim_matrix,
-            place_index_map={pid: idx for idx, pid in enumerate(place_ids)},
-            scoring_paths=scoring_paths,
-        )
+            if len(set(place_ids)) != len(place_ids):
+                raise ValueError("Duplicate catalogue ID")
+            content = getattr(self.strategy, "content_strategy", self.strategy)
+            config = {"strategy": type(self.strategy).__name__}
+            for obj, keys in [(content, ("text_weight","geo_weight","geo_decay_km")),
+                              (self.strategy, ("blend","normalize_rows"))]:
+                config.update({k: getattr(obj,k) for k in keys if hasattr(obj,k)})
+            collab = getattr(self.strategy, "collab_strategy", None)
+            if collab is not None and hasattr(collab, "backend"):
+                config["collaborative_backend"] = collab.backend if place_ids else "inactive"
+                config["configured_als"] = {
+                    "factors": collab.factors,
+                    "regularization": collab.regularization,
+                    "iterations": collab.iterations,
+                }
+            self._cache = SimilarityCache(
+                place_ids=list(place_ids),
+                similarity_matrix=sim_matrix,
+                place_index_map={pid: idx for idx, pid in enumerate(place_ids)},
+                scoring_paths=scoring_paths,
+                coordinates=dict(getattr(content,"coordinates",{})),
+                factors=getattr(self.strategy,"factor_ids",None),
+                model=config,
+                version=datetime.now(timezone.utc).isoformat(),
+            )
         return len(place_ids)
 
     def get_similar_places(self, place_id: str, limit: int = 10) -> SimilarPlacesResult:
@@ -87,21 +114,29 @@ class RecommendationService:
         # O(1) lookup for this place's similarity row
         similarities = cache.similarity_matrix[idx]
 
-        # Find indices of the top-N scores
-        fetch_count = min(limit, len(similarities))
-        top_indices = np.argsort(similarities)[-fetch_count:][::-1] if fetch_count > 0 else []
-
+        # Stable IDs break exact ties regardless of database row order.
+        candidates = (i for i, score in enumerate(similarities) if i != idx and score >= 0)
+        top = sorted(candidates, key=lambda i: (-similarities[i], cache.place_ids[i]))
         results = []
-        for i in top_indices:
-            score = float(similarities[i])
-            # Skip the item itself if its score is marked as -1.0
-            if score < 0:
-                continue
-
+        for i in top[:max(0, limit)]:
+            target = cache.place_ids[i]
+            path = scoring_path
+            if path == "blended" and cache.factors is not None and target not in cache.factors:
+                path = "content_only"
+            evidence = {}
+            if place_id in cache.coordinates and target in cache.coordinates:
+                a, b = map(radians, cache.coordinates[place_id])
+                c, d = map(radians, cache.coordinates[target])
+                h = sin((a-c)/2)**2 + cos(a)*cos(c)*sin((b-d)/2)**2
+                evidence["distance_m"] = round(12742000 * asin(sqrt(min(1,h))))
+                evidence["reason_codes"] = ["metadata", "distance"]
+                if path == "blended":
+                    evidence["reason_codes"].append("collaborative_blend")
             results.append({
-                "place_id": cache.place_ids[i],
-                "similarity_score": round(score, 4),
-                "scoring_path": scoring_path,
+                "place_id": target,
+                "rank": len(results)+1,
+                "similarity_score": round(float(similarities[i]), 4),
+                "scoring_path": path,
+                **evidence,
             })
-
-        return SimilarPlacesResult(recommendations=results, scoring_path=scoring_path)
+        return SimilarPlacesResult(results, scoring_path, cache.version, cache.model)

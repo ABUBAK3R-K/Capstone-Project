@@ -72,6 +72,7 @@ class CollaborativeFilteringStrategy(RecommendationStrategy):
             """)
             rows = db.execute(query).fetchall()
 
+        self.backend = "inactive"
         if not rows:
             logger.warning("CollaborativeFiltering: No interactions found.")
             return [], np.array([])
@@ -125,6 +126,7 @@ class CollaborativeFilteringStrategy(RecommendationStrategy):
             # the hybrid then crashed with IndexError when places outnumbered
             # users, or silently blended user similarities otherwise.
             model.fit(user_item.tocsr())
+            self.backend = "implicit_als"
             item_factors = np.asarray(model.item_factors)  # shape: (n_places, factors)
             if item_factors.shape[0] != n_places:
                 raise RuntimeError(
@@ -136,6 +138,7 @@ class CollaborativeFilteringStrategy(RecommendationStrategy):
                 "CollaborativeFiltering: 'implicit' library not installed. "
                 "Falling back to SVD."
             )
+            self.backend = "truncated_svd"
             from sklearn.decomposition import TruncatedSVD
 
             n_components = min(self.factors, min(n_users, n_places) - 1)
@@ -168,10 +171,11 @@ class HybridStrategy(RecommendationStrategy):
     recorded so main.py can log it.
     """
 
-    def __init__(self, content_strategy, collab_strategy, blend=0.5):
+    def __init__(self, content_strategy, collab_strategy, blend=0.5, normalize_rows=False):
         self.content_strategy = content_strategy
         self.collab_strategy = collab_strategy
         self.blend = blend
+        self.normalize_rows = normalize_rows
 
         # Tracks which places got blended vs content-only scoring
         # Populated after build_matrix() runs
@@ -215,6 +219,7 @@ class HybridStrategy(RecommendationStrategy):
             except Exception as e:
                 logger.error(f"HybridStrategy: Failed to fetch interaction counts: {e}")
 
+        self.factor_ids = frozenset(collab_ids)
         # 4. Build the final blended matrix
         final_matrix = content_matrix.copy()
         self.scoring_paths = {}
@@ -243,6 +248,15 @@ class HybridStrategy(RecommendationStrategy):
             # can't leak into an off-diagonal blend.
             content_scores = np.clip(content_matrix[i, shared_cols], 0.0, None)
             collab_scores = np.clip(collab_matrix[ci, shared_collab_cols], 0.0, None)
+            if self.normalize_rows:
+                raw_row = np.clip(final_matrix[i], 0.0, None)
+                row_c_max = float(np.max(raw_row)) if raw_row.size else 0.0
+                if row_c_max > 0.0:
+                    final_matrix[i] = raw_row / row_c_max
+                    content_scores = np.clip(final_matrix[i, shared_cols], 0.0, None)
+                max_cf = float(np.max(collab_scores)) if collab_scores.size else 0.0
+                if max_cf > 0.0:
+                    collab_scores = collab_scores / max_cf
             final_matrix[i, shared_cols] = self.blend * content_scores + (1 - self.blend) * collab_scores
             final_matrix[i, i] = -1.0  # a place never recommends itself
 

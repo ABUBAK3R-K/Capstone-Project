@@ -28,7 +28,16 @@ logger = logging.getLogger("recommendation-service")
 
 # Initialize Recommendation Service with Hybrid Strategy (Phase 2)
 content_strategy = ContentProximityStrategy(text_weight=0.7, geo_weight=0.3, geo_decay_km=2.0)
-collab_strategy = CollaborativeFilteringStrategy(factors=50, iterations=15)
+def collaborative_model(profile: str):
+    """Keep the original serving configuration unless the paper run is requested."""
+    if profile == "paper":
+        return CollaborativeFilteringStrategy(factors=16, iterations=15, regularization=0.10)
+    if profile == "default":
+        return CollaborativeFilteringStrategy(factors=50, iterations=15, regularization=0.01)
+    raise ValueError("CITYGUIDE_MODEL must be default or paper")
+
+
+collab_strategy = collaborative_model(os.getenv("CITYGUIDE_MODEL", "default"))
 hybrid_strategy = HybridStrategy(content_strategy, collab_strategy, blend=0.5)
 rec_service = RecommendationService(strategy=hybrid_strategy)
 
@@ -237,7 +246,7 @@ def get_recommendations(
 
     # Hydrate: fetch full place details for the recommended IDs
     rec_ids = [r["place_id"] for r in raw_results]
-    score_map = {r["place_id"]: r["similarity_score"] for r in raw_results}
+    evidence = {r["place_id"]: r for r in raw_results}
 
     placeholders = ", ".join([f":id_{i}" for i in range(len(rec_ids))])
     params = {f"id_{i}": pid for i, pid in enumerate(rec_ids)}
@@ -270,13 +279,15 @@ def get_recommendations(
                 "lng": row.lng,
                 "address": row.address,
                 "images": row.images,
-                "similarity_score": score_map.get(rec_id, 0.0),
+                **evidence[rec_id],
             })
 
     return {
         "place_id": place_id,
         "scoring_path": scoring_path,
         "recommendations": hydrated,
+        "model": result.model,
+        "cache_version": result.version,
     }
 
 

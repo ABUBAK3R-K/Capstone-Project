@@ -5,9 +5,20 @@ import type { ExpoConfig } from 'expo/config';
  * which Expo inlines into the bundle automatically. Anything genuinely secret
  * must not live here — the anon key is safe because RLS is what protects data.
  */
+if (['preview', 'standalone', 'production'].includes(process.env.EAS_BUILD_PROFILE || '')) {
+  const url = process.env.EXPO_PUBLIC_RECOMMENDATIONS_URL;
+  if (!url) throw new Error('Set EXPO_PUBLIC_RECOMMENDATIONS_URL before building a connected app');
+  const endpoint = new URL(url);
+  if (endpoint.protocol !== 'https:' || /^(localhost|127\.|10\.|192\.168\.)/.test(endpoint.hostname)) {
+    throw new Error('A reachable HTTPS recommendation service is required');
+  }
+}
+
 const config: ExpoConfig = {
   name: 'CityGuide',
-  slug: 'cityguide',
+  slug: 'abubaker',
+  owner: 'abubak3rs-team',
+  extra: { eas: { projectId: 'ba8adf65-6cce-4ec4-988f-4f73b5fba1ca' } },
   version: '1.0.0',
   orientation: 'portrait',
   scheme: 'cityguide',

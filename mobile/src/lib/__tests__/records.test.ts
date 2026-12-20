@@ -71,7 +71,7 @@ describe('places reads', () => {
     expectQueries(
       mockQuery({
         data: [
-          { id: 'r1', category: 'Pothole', location: ewkb(77.59, 12.97), status: 'fixed', created_at: 'c' },
+          { id: 'r1', category: 'Pothole', location: ewkb(77.59, 12.97), status: 'fixed', created_at: 'c', report_status_history:[{status:'fixed',changed_at:'2026-02-01'},{status:'reported',changed_at:'2026-01-01'}] },
           { id: 'r2', category: null, location: null, status: null, created_at: 'c' },
         ],
       }),
@@ -80,6 +80,7 @@ describe('places reads', () => {
     const [first, second] = await fetchVisibleReports(5);
 
     expect(first).toMatchObject({ id: 'r1', lat: 12.97, lng: 77.59, status: 'fixed' });
+    expect(first.history?.map(event=>event.status)).toEqual(['reported','fixed']);
     expect(second).toMatchObject({ id: 'r2', lat: null, lng: null, status: 'reported' });
   });
 });
@@ -109,7 +110,7 @@ describe('reports', () => {
     expect(argsOf(insert.calls, 'insert')).toEqual([
       {
         user_id: 'u1',
-        photo_url: 'https://cdn/x.jpg',
+        photo_url: expect.stringMatching(/^report-private\/u1\/\d+\.jpg$/),
         category: 'Garbage',
         location: 'POINT(77.6 12.9)',
         description: null,

@@ -4,9 +4,34 @@
     "appVersionSource": "local"
   },
   "build": {
+    "evaluator": {
+      "distribution": "internal",
+      "environment": "preview",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_EVALUATOR": "true",
+        "EXPO_PUBLIC_SUPABASE_URL": "http://127.0.0.1:54321",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "offline-replay",
+        "EXPO_PUBLIC_DEV_SKIP_AUTH": "false"
+      }
+    },
     "preview": {
       "distribution": "internal",
       "environment": "preview",
+      "env": {
+        "EXPO_PUBLIC_EVALUATOR": "false",
+        "EXPO_PUBLIC_DEV_SKIP_AUTH": "false",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://awxjvjfpzxbhqfghbbor.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_Atv0oVR1tnQmowmX4U31qw_8iAEkF4p"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "standalone": {
+      "extends": "production",
       "android": {
         "buildType": "apk"
       }

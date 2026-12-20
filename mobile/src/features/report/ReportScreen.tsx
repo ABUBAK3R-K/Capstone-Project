@@ -47,6 +47,7 @@ export function ReportScreen() {
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [photoBase64, setPhotoBase64] = useState<string | null>(null);
   const [location, setLocation] = useState<LatLng | null>(null);
+  const [confirmed,setConfirmed] = useState(false);
   const [resolvingLocation, setResolvingLocation] = useState(false);
   const [category, setCategory] = useState('Pothole');
   const [description, setDescription] = useState('');
@@ -56,6 +57,7 @@ export function ReportScreen() {
   const [submitted, setSubmitted] = useState(false);
 
   const captureLocation = useCallback(async () => {
+    setConfirmed(false);
     setResolvingLocation(true);
     try {
       setLocation(await getPreciseLocation());
@@ -109,7 +111,7 @@ export function ReportScreen() {
   }, []);
 
   const submit = useCallback(async () => {
-    if (!user || !photoBase64 || !location) return;
+    if (!user || !photoBase64 || !confirmed || !location) return;
 
     setSubmitting(true);
     setError(null);
@@ -131,7 +133,7 @@ export function ReportScreen() {
     } finally {
       setSubmitting(false);
     }
-  }, [category, description, location, photoBase64, queryClient, user]);
+  }, [category, description, confirmed, location, photoBase64, queryClient, user]);
 
   // ─── Guest ────────────────────────────────────────────────────────────────
   if (isGuest || !user) {
@@ -179,7 +181,7 @@ export function ReportScreen() {
     );
   }
 
-  const canSubmit = Boolean(photoBase64 && location) && !submitting;
+  const canSubmit = Boolean(photoBase64 && location && confirmed) && !submitting;
 
   return (
     <Screen>
@@ -228,6 +230,8 @@ export function ReportScreen() {
           {/* Step 2 — category */}
           <Animated.View entering={FadeInUp.delay(60).duration(300)} style={styles.step}>
             <StepLabel index={2} title="What kind of problem?" done />
+            {location && <Button label={confirmed?'Location confirmed':'Confirm '+location.lat.toFixed(5)+', '+location.lng.toFixed(5)}
+              onPress={()=>setConfirmed(true)} disabled={confirmed||submitting}/>}
             <CategorySelect value={category} onChange={setCategory} disabled={submitting} />
           </Animated.View>
 
@@ -280,7 +284,7 @@ export function ReportScreen() {
             />
             {!canSubmit && !submitting ? (
               <Text variant="caption" tone="faint" align="center">
-                {!photoBase64 ? 'Add a photo to continue.' : 'Waiting for a location fix.'}
+                {!photoBase64 ? 'Add a photo to continue.' : location?'Confirm the location above.':'Waiting for a location fix.'}
               </Text>
             ) : null}
           </View>

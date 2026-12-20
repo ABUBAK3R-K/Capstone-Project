@@ -1,10 +1,12 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ScrollView, Pressable, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { env } from '@/lib/env';
+import { preview } from '@/lib/preview';
 import { useAuth } from '@/providers/AuthProvider';
 import { Text } from '@/design/typography';
 import { gradients, motion, palette, radius, shadows, spacing } from '@/design/tokens';
@@ -22,47 +24,76 @@ export function WelcomeScreen() {
       colors={gradients.inkHero}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={[styles.root, { paddingTop: insets.top + spacing.huge, paddingBottom: insets.bottom + spacing.xl }]}
+      style={[
+        styles.root,
+        { paddingTop: insets.top + spacing.huge, paddingBottom: insets.bottom + spacing.xl },
+      ]}
     >
-      <Animated.View entering={FadeInDown.duration(motion.slow)} style={styles.brand}>
-        <View style={styles.mark}>
-          <Ionicons name="navigate" size={20} color={palette.inkInverse} />
-        </View>
-        <Text variant="label" weight="semibold" tone="inverse" uppercase style={styles.wordmark}>
-          CityGuide
-        </Text>
-      </Animated.View>
-
-      <Animated.View entering={FadeInDown.delay(80).duration(motion.slow)} style={styles.heroCopy}>
-        <Text variant="display" weight="bold" tone="inverse">
-          Discover your city, or grow your business in it
-        </Text>
-      </Animated.View>
-
-      <Animated.View entering={FadeInUp.delay(120).duration(motion.slow)} style={styles.choices}>
-        <ChoiceCard
-          icon="compass"
-          title="I'm a customer"
-          subtitle="Browse local places, book appointments, report issues"
-          onPress={() => navigation.navigate('Auth')}
-        />
-        <ChoiceCard
-          icon="storefront"
-          title="I'm a business owner"
-          subtitle="List your business and manage bookings"
-          onPress={() => navigation.navigate('BusinessAuth')}
-        />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Continue as guest"
-          onPress={continueAsGuest}
-          style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1, marginTop: spacing.lg, paddingVertical: spacing.sm }]}
-        >
-          <Text variant="label" tone="inverse" align="center" style={{ textDecorationLine: 'underline' }}>
-            Just browsing? Explore as a guest →
+      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'space-between', gap: 16 }}>
+        <Animated.View entering={FadeInDown.duration(motion.slow)} style={styles.brand}>
+          <View style={styles.mark}>
+            <Ionicons name="navigate" size={20} color={palette.inkInverse} />
+          </View>
+          <Text variant="label" weight="semibold" tone="inverse" uppercase style={styles.wordmark}>
+            CityGuide
           </Text>
-        </Pressable>
-      </Animated.View>
+        </Animated.View>
+
+        <Animated.View entering={FadeInDown.delay(80).duration(motion.slow)} style={styles.heroCopy}>
+          <Text variant="display" weight="bold" tone="inverse">
+            Where next in Bhatkal?
+          </Text>
+        </Animated.View>
+
+        <Animated.View entering={FadeInUp.delay(120).duration(motion.slow)} style={styles.choices}>
+          <ChoiceCard
+            icon="map"
+            title="Explore Bhatkal taluk"
+            subtitle={preview.places.length + ' places · Offline preview · Verification pending'}
+            onPress={() => navigation.navigate('CataloguePreview')}
+          />
+          <ChoiceCard
+            icon="analytics"
+            title="Research demo"
+            subtitle="Compare the same stop with and without synthetic activity"
+            onPress={() => navigation.navigate('Demo')}
+          />
+          {!env.evaluator && (
+            <>
+              <ChoiceCard
+                icon="compass"
+                title="I'm a customer"
+                subtitle="Browse local places, book appointments, report issues"
+                onPress={() => navigation.navigate('Auth')}
+              />
+              <ChoiceCard
+                icon="storefront"
+                title="I'm a business owner"
+                subtitle="List your business and manage bookings"
+                onPress={() => navigation.navigate('BusinessAuth')}
+              />
+
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Continue as guest"
+                onPress={continueAsGuest}
+                style={({ pressed }) => [
+                  { opacity: pressed ? 0.7 : 1, marginTop: spacing.lg, paddingVertical: spacing.sm },
+                ]}
+              >
+                <Text
+                  variant="label"
+                  tone="inverse"
+                  align="center"
+                  style={{ textDecorationLine: 'underline' }}
+                >
+                  Just browsing? Explore as a guest →
+                </Text>
+              </Pressable>
+            </>
+          )}
+        </Animated.View>
+      </ScrollView>
     </LinearGradient>
   );
 }

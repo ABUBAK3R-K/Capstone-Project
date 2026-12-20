@@ -91,7 +91,7 @@ def test_recommendations_are_hydrated_with_scoring_path(client):
     assert body["recommendations"] == [{
         "place_id": PLACE_B, "name": "Bakery B", "category": "Shops", "subcategory": "bakery",
         "description": None, "lat": 12.97, "lng": 77.59, "address": None, "images": None,
-        "similarity_score": 0.8,
+        "similarity_score": 0.8, "rank": 1, "scoring_path": "blended",
     }]
 
 

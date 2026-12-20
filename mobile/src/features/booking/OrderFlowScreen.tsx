@@ -10,7 +10,7 @@ import { Card } from '@/design/components/Card';
 import { Screen, screenGutter } from '@/design/components/Screen';
 import { Eyebrow, Text } from '@/design/typography';
 import { fontFamily, palette, radius, spacing, typeScale } from '@/design/tokens';
-import { submitOrder, type OrderLine } from '@/lib/bookings';
+import { generateGroupId, submitOrder, type OrderLine } from '@/lib/bookings';
 import { useInvalidateBusiness } from '@/hooks/useBusiness';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -26,6 +26,7 @@ export function OrderFlowScreen() {
   const { business, services } = params;
 
   const [quantities, setQuantities] = useState<Record<string, number>>({});
+  const [groupId] = useState(generateGroupId);
   const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,7 +56,7 @@ export function OrderFlowScreen() {
     setSubmitting(true);
     setError(null);
     try {
-      await submitOrder({ businessId: business.id, customerId: user.id, lines, notes });
+      await submitOrder({ groupId, businessId: business.id, customerId: user.id, lines, notes });
       await invalidateCustomerBookings(user.id);
       setDone(true);
     } catch (caught) {
