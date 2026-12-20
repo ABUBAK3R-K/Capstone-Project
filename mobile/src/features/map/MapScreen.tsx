@@ -13,7 +13,7 @@ import { hasRecommendationService, env } from '@/lib/env';
 import { FALLBACK_CENTER, distanceMeters } from '@/lib/geo';
 import type { TabParamList } from '@/navigation/types';
 import type { Place } from '@/types/place';
-import { visibleStops, type Result, type Stop } from '@/lib/stops';
+import { pageOfStops, visibleStops, type Result, type Stop } from '@/lib/stops';
 import { preview, previewResults } from '@/lib/preview';
 import { Research } from './Research';
 import { StopMap } from './StopMap';
@@ -59,6 +59,7 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
   const [active, setActive] = useState('');
   const [why, setWhy] = useState('');
   const [filter, setFilter] = useState('');
+  const [page, setPage] = useState(0);
   const [text, setText] = useState('');
   const [list, setList] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -75,6 +76,7 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
     enabled: !!start && !demo && hasRecommendationService,
     queryFn: () => fetchSimilarPlaces(start.id, 50),
     retry: 1,
+    staleTime: 60000,
   });
   const query = start ? ranked : searching ? search : nearby;
   const results: Result[] = !start
@@ -104,6 +106,12 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
   const options = [...new Set(all.map((p) => p.category))];
   const stops = visibleStops(all, start, filter, term, !demo && !start && searching);
   const chosen = stops.find((p) => p.id === active);
+  const cards = pageOfStops(stops,page,active);
+  function turn(to: number) {
+    setActive('');
+    setPage(to);
+    scroll.current?.scrollTo({y:0,animated:false});
+  }
   const marks = usePlaceMarks(demo ? undefined : user?.id, chosen?.id ?? '');
   const mark = useMarkPlace(user?.id, chosen?.id ?? '');
   function focus(id: string) {
@@ -111,6 +119,7 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
     scroll.current?.scrollTo({ y: offsets.current[id] ?? 0, animated: false });
   }
   function clear() {
+    setPage(0);
     setFilter('');
     setText('');
     setActive('');
@@ -176,6 +185,7 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
           placeholder={start ? 'Filter stops' : 'Search places'}
           value={text}
           onChangeText={(value) => {
+            setPage(0);
             setText(value);
             setActive('');
           }}
@@ -309,7 +319,7 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
             </Text>
           )}
           {busy ? (
-            <Text>Loading places…</Text>
+            <Text>{start ? 'Finding suggestions… The service can take a minute to wake up.' : 'Loading places…'}</Text>
           ) : broken ? (
             <Action label="Connection failed · Retry" run={() => void query.refetch()} />
           ) : (
@@ -324,7 +334,7 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
               </>
             )
           )}
-          {stops.map((p) => {
+          {cards.items.map((p) => {
             const r = p.result;
             const selected = active === p.id;
             const before =
@@ -336,6 +346,7 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
                 key={p.id}
                 onLayout={(e) => {
                   offsets.current[p.id] = e.nativeEvent.layout.y;
+                  if (selected && !start) scroll.current?.scrollTo({y:e.nativeEvent.layout.y,animated:false});
                 }}
                 style={[s.card, selected && { borderColor: '#006D68' }]}
               >
@@ -423,6 +434,11 @@ function Explore({ demo, catalogue = false }: { demo: boolean; catalogue?: boole
               </View>
             );
           })}
+          {cards.count > 1 && <View style={[s.row,{justifyContent:'space-between',flexWrap:'wrap'}]}>
+            {cards.current>0 && <Action label="Previous" run={()=>turn(cards.current-1)} />}
+            <Text style={s.body}>{cards.current+1} / {cards.count}</Text>
+            {cards.current+1<cards.count && <Action label="Next" run={()=>turn(cards.current+1)} />}
+          </View>}
         </ScrollView>
       </View>
     </SafeAreaView>

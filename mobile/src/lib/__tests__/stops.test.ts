@@ -1,4 +1,4 @@
-import { visibleStops, type Stop } from '../stops';
+import { pageOfStops, visibleStops, type Stop } from '../stops';
 import replay from '../../features/map/replay.json';
 
 const start = replay.places[0];
@@ -28,4 +28,13 @@ test('every continuation can be replayed from either snapshot without a live req
       }
     }
   }
+});
+
+test('all pins remain accessible without mounting 200 cards on every keystroke',()=>{
+ const stops = Array.from({length:200},(_,i)=>({...all[0],id:String(i)}));
+ expect(pageOfStops(stops,0).items).toHaveLength(12);
+ expect(pageOfStops(stops,0,'199').current).toBe(16);
+ expect(pageOfStops(stops,16).items).toHaveLength(8);
+ expect(pageOfStops(stops.slice(0,1),16).current).toBe(0);
+ expect(Array.from({length:17},(_,i)=>pageOfStops(stops,i).items).flat()).toEqual(stops);
 });

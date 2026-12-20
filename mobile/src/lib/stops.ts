@@ -36,3 +36,12 @@ export function visibleStops(
       }))
     : filtered;
 }
+
+// Keep the complete pin set, but only mount a page of native views at once.
+export function pageOfStops(stops: Stop[], page: number, active?: string) {
+  const size = 12;
+  const count = Math.max(1, Math.ceil(stops.length / size));
+  const selected = active ? stops.findIndex(stop => stop.id === active) : -1;
+  const current = selected >= 0 ? Math.floor(selected / size) : Math.min(page, count - 1);
+  return {current,count,items:stops.slice(current * size,(current+1) * size)};
+}

@@ -1,7 +1,7 @@
 import { env, hasRecommendationService } from './env';
 import type { SimilarPlace } from '@/types/place';
 
-const TIMEOUT_MS = 8_000;
+const TIMEOUT_MS = 35_000;
 
 export class RecommendationServiceError extends Error {
   constructor(readonly status: number) {
