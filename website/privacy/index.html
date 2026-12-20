@@ -1,8 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy | CityGuide</title><link href="/style.css" rel="stylesheet"></head>
-<body><header><a class="brand" href="/">CityGuide</a><nav><a href="/download">Android</a><a href="/privacy">Privacy</a></nav></header>
-<main><article><h1>Privacy</h1><p>Manual browsing is available. Location-based searches send coordinates to the place service. Map tile providers receive requests for the area you view. Directions open an external maps service.</p>
-<p>Supabase handles sign-in and stores profiles, favourite places, views, marked visits, contributions, business applications, verification documents, bookings and orders. The ranking service receives the selected place ID. Changing your start does not mark a visit.</p>
-<p>Civic reports include a photo, coordinates and your account ID. Authorised reviewers can access them. Older report images may still be accessible through public URLs. Avoid including personal details or identifiable bystanders.</p>
-<p>The replay uses recorded map candidates and synthetic interactions. It does not add to your account history. Contact the project operator for account or data requests.</p></article></main><footer>CityGuide · Bhatkal <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a></footer></body></html>
+<title>Privacy · CityGuide</title><meta name="theme-color" content="#fff9ed">
+<meta name="description" content="Explore Bhatkal taluk with CityGuide. Try nearby recommendations, download the Android app and read the project research.">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/ui.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="/"><img width="42" height="42" src="/mark.svg" alt="">CityGuide</a>
+<nav><a href="/#explore">Explore</a><a href="/#research">Research</a><a href="/#library">Documents</a></nav>
+<a class="pill" href="/download/"><i data-lucide="download"></i>Get the app</a></header>
+<main id="main"><article class="wrap prose"><h1>Your <em>privacy.</em></h1>
+<h2>Location and maps</h2><p>Browse manually or opt into location access. Nearby searches send coordinates to Supabase. Map providers receive tile requests for the area you view. Directions open an external maps service.</p>
+<h2>Accounts and activity</h2><p>Supabase handles sign-in and stores profiles, favourites, views, marked visits, contributions, business applications, verification documents, bookings and orders. The Render recommendation service receives the starting place ID. The simulated research replay stays separate from your history.</p>
+<h2>Civic reports</h2><p>Camera or photo access lets you attach evidence. Reports include a photo, coordinates and your account ID. Authorised reviewers can access them. Avoid personal information or identifiable bystanders. Contact the project team listed in the research paper for data requests.</p><a class="under" href="/#library">Project documents</a></article></main>
+<footer class="wrap"><a class="brand" href="/"><img width="34" height="34" src="/mark.svg" alt="">CityGuide</a>
+<span>Bhatkal, Karnataka · AITM capstone project</span><a href="/privacy/">Privacy</a><a href="/#library">Documents</a><a href="/credits.txt">Credits</a></footer>
+</body></html>
