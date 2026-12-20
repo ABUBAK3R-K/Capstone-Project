@@ -1,0 +1,12 @@
+{
+  "package": "com.cityguide.app",
+  "version": "1.0.1",
+  "code": 2,
+  "minSdk": 24,
+  "bytes": 119229868,
+  "sha256": "1d859bb707e56875b59599e95d71dca36619ef3dc4992f0188abc6591e281eab",
+  "signer": "5e064831f0e1dfe78f5f8c65d25b949b0e8beae2b433884c815cb7e1b00cfc6b",
+  "date": "2026-12-21",
+  "url": "/CityGuide-1.0.1.apk",
+  "notes": "Fixes Android startup and introduces the coastal welcome screen."
+}

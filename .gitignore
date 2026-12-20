@@ -48,6 +48,9 @@ ios/Flutter/XcodeGenerated/
 .DS_Store
 Thumbs.db
 
+# Signed Android packages are local build artifacts.
+website/*.apk
+
 # --- Supabase ---
 supabase/.temp/
 supabase/.branches/

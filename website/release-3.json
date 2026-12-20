@@ -1,0 +1,12 @@
+{
+  "package": "com.cityguide.app",
+  "version": "1.0.2",
+  "code": 3,
+  "minSdk": 24,
+  "bytes": 119391044,
+  "sha256": "22eb4e4689d40d367a7747ab7e65bdb381ab8e748c5edc7108d9b83e6af6a500",
+  "signer": "5e064831f0e1dfe78f5f8c65d25b949b0e8beae2b433884c815cb7e1b00cfc6b",
+  "date": "2026-12-21",
+  "url": "/CityGuide-1.0.2.apk",
+  "notes": "Fixes Android startup, reduces search workload and keeps pins visible when map tiles are unavailable."
+}
