@@ -14,26 +14,27 @@ then the mobile app (which needs the services' URLs baked in at build time).
 
 ## 1. Supabase
 
-1. Create a project, then in **SQL Editor** run every file in `supabase/migrations/`, **in order**
-   (`001_…` through `012_…`).
-2. Run `supabase/test_rls.sql` in the same editor. It must end with `ALL RLS CHECKS PASSED`; any
-   `FAIL: …` names the policy that is wrong. It rolls itself back, so it is safe on a live project.
-3. After signup, verify the dashboard operator’s UUID in Supabase Auth. Grant the authority role only to that specific profile by ID with operator approval.
-4. Seed places (optional): `supabase/seed/README.md`.
-5. Collect, from **Project Settings**:
-   - **API → Project URL** and **anon public key** → mobile app, recommendation service, dashboard.
-   - **API → service_role key** → dashboard (document previews) and the seed script only. Never the app.
-   - **Database → Connection string → Session pooler** → `DATABASE_URL` for both Python services.
-     Percent-encode the password (`recommendation-service/.env.example` shows how).
+The connected Android preview uses a dedicated Supabase project. Keep the session pooler URI
+in the Render environment group named `Cityguides_credentials` alongside `SUPABASE_URL` and
+`SUPABASE_ANON_KEY` (the publishable key). The group belongs to the Capstone-Project
+environment named `DATABASE_URL`. Never include the database password in the app.
 
-## 2. Recommendation service → Render
+The root Dockerfile runs `recommendation-service/initialize_cityguide.py` before serving traffic.
+It verifies the target and stops if it finds pre-existing application tables, users or storage.
+On the empty project it applies migrations 001 through 012 and 200 unverified Overture listings
+in a single transaction. A private marker prevents this step from repeating on restarts.
+Do not run the seed or migrations again on the connected project. Apply future migrations
+separately after reviewing the changes and taking a backup.
 
-1. Push the repo to GitHub. In Render: **New → Blueprint**, select the repo. `render.yaml` defines the
-   service.
-2. Fill the prompted values: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`. `ADMIN_API_KEY` is
-   generated for you — copy it from the service's **Environment** tab for step 3.
-3. Wait for the deploy, then open `https://<service>.onrender.com/health`. It must say
-   `"database_connected": true`; a 503 means `DATABASE_URL` is wrong.
+Grant a dashboard operator the authority role only after verifying the signed-up user's UUID.
+Use `scripts/acceptance/db.mjs` for disposable database role tests.
+
+## 2. Recommendation service on Render
+
+The Blueprint in `render.yaml` references the existing environment group and generates
+`ADMIN_API_KEY`. The service uses the root Dockerfile. For code changes use **Manual Deploy**
+on the existing service and check [health](https://cityguide-recommendations.onrender.com/health).
+Verify that `database_connected` is true, then test nearby search and recommendations.
 
 Notes:
 - **Free instances sleep after ~15 minutes idle** and take ~30–60 s to wake. Open `/health` a minute
@@ -63,7 +64,7 @@ Notes:
    ```
 
    Never set `SKIP_AUTH = "true"` on a public deployment — it removes the login.
-3. Sign in with the account you promoted to `authority` in step 1.3.
+3. Sign in with the account you promoted to `authority` in section 1.
 
 ## 4. Mobile app
 
@@ -84,26 +85,17 @@ members install **Expo Go** and scan the QR code. Your laptop must stay on with 
 ### Option B — Installable Android APK (no laptop needed)
 
 ```bash
-npm install -g eas-cli
 cd mobile
-eas login
-eas init                       # links the project to your Expo account (first time only)
-
-# .env is git-ignored, so EAS never sees it — give the build its values explicitly:
-eas env:create --environment preview --name EXPO_PUBLIC_SUPABASE_URL --value https://<ref>.supabase.co --visibility plaintext
-eas env:create --environment preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <anon key> --visibility plaintext
-eas env:create --environment preview --name EXPO_PUBLIC_RECOMMENDATIONS_URL --value https://<service>.onrender.com --visibility plaintext
-eas env:create --environment preview --name EXPO_PUBLIC_MAP_TILE_URL --value "<tile url>" --visibility plaintext
-
-eas build --platform android --profile preview
+npx eas-cli@latest build --platform android --profile preview
 ```
 
-The build finishes with a download link / QR code for the APK. Skipping the `eas env` step produces
-an APK that crashes on launch — `src/lib/env.ts` throws when the Supabase values are missing.
+The project is already linked to the Expo team. The preview profile contains the public
+Supabase settings and Render URL. Keep the existing signing key for upgrades. The evaluator
+profile is a separate offline replay. Never bundle server credentials with either profile.
 
 ## Post-deploy checklist
 
-- [ ] `test_rls.sql` → `ALL RLS CHECKS PASSED` on the live project
+- [ ] Run the role tests on a disposable database
 - [ ] `/health` → `database_connected: true`
 - [ ] Dashboard login works with the authority account; a test report appears on its map
 - [ ] In the app: sign up, open a place (Similar places loads), Save it, add a place, file a report
