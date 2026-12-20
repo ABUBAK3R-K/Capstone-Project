@@ -19,7 +19,8 @@ const config: ExpoConfig = {
   slug: 'abubaker',
   owner: 'abubak3rs-team',
   extra: { eas: { projectId: 'ba8adf65-6cce-4ec4-988f-4f73b5fba1ca' } },
-  version: '1.0.0',
+  version: '1.0.2',
+  icon: './assets/cityguide.png',
   orientation: 'portrait',
   scheme: 'cityguide',
   userInterfaceStyle: 'light',
@@ -37,8 +38,10 @@ const config: ExpoConfig = {
   },
   android: {
     package: 'com.cityguide.app',
+    versionCode: 3,
     adaptiveIcon: {
-      backgroundColor: '#140E0C',
+      foregroundImage: './assets/foreground.png',
+      backgroundColor: '#073f40',
     },
     permissions: [
       'ACCESS_COARSE_LOCATION',
@@ -48,6 +51,7 @@ const config: ExpoConfig = {
     ],
   },
   plugins: [
+    "./withAndroidRelease.js",
     [
       'expo-location',
       {
@@ -65,11 +69,14 @@ const config: ExpoConfig = {
       },
     ],
     'expo-font',
+    'expo-status-bar',
     [
       'expo-splash-screen',
       {
         resizeMode: 'contain',
-        backgroundColor: '#140E0C',
+        image: './assets/foreground.png',
+        imageWidth: 148,
+        backgroundColor: '#073f40',
       },
     ],
   ],
