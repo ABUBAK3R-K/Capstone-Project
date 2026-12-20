@@ -19,7 +19,12 @@ def initialize(cur):
     cur.execute("""
         select exists(select from pg_class where relnamespace='public'::regnamespace
                       and relkind in ('r','p','v','m','f','S'))
-            or exists(select from pg_proc where pronamespace='public'::regnamespace)
+            or exists(select from pg_proc p where pronamespace='public'::regnamespace
+                      and not (p.proname='rls_auto_enable'
+                          and p.prorettype='event_trigger'::regtype
+                          and exists(select from pg_event_trigger e where e.evtfoid=p.oid
+                                     and e.evtname='ensure_rls' and e.evtevent='ddl_command_end'
+                                     and e.evtenabled='O')))
             or exists(select from auth.users)
             or exists(select from storage.buckets)
             or exists(select from storage.objects)
