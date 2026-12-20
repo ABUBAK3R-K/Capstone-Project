@@ -58,13 +58,15 @@ function TabIcon({ name, focused }: { name: keyof TabParamList; focused: boolean
   );
 }
 
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 export function TabNavigator() {
+  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarShowLabel: false,
-        tabBarStyle: styles.tabBar,
+        tabBarStyle: [styles.tabBar, {height:68+insets.bottom,paddingBottom:spacing.sm+insets.bottom}],
         tabBarItemStyle: styles.tabBarItem,
         // eslint-disable-next-line react/no-unstable-nested-components
         tabBarIcon: ({ focused }) => <TabIcon name={route.name} focused={focused} />,
