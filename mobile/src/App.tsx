@@ -1,9 +1,9 @@
-import { useCallback, useEffect } from 'react';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import * as SplashScreen from 'expo-splash-screen';
+
 import * as SystemUI from 'expo-system-ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts, Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold } from '@expo-google-fonts/figtree';
@@ -18,8 +18,8 @@ import { LocationProvider } from '@/providers/LocationProvider';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { palette } from '@/design/tokens';
 
-void SplashScreen.preventAutoHideAsync();
-void SystemUI.setBackgroundColorAsync(palette.canvas);
+
+void SystemUI.setBackgroundColorAsync(palette.canvas).catch(() => undefined);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -32,7 +32,7 @@ const queryClient = new QueryClient({
 });
 
 export default function App() {
-  const [fontsLoaded, fontError] = useFonts({
+  const [, fontError] = useFonts({
     Figtree_400Regular,
     Figtree_500Medium,
     Figtree_600SemiBold,
@@ -41,19 +41,15 @@ export default function App() {
     Fraunces_700Bold,
   });
 
-  const onLayout = useCallback(() => {
-    if (fontsLoaded || fontError) void SplashScreen.hideAsync();
-  }, [fontError, fontsLoaded]);
-
   useEffect(() => {
     // Never trap the user behind the splash if a font fails to download.
     if (fontError) console.warn('Font load failed, falling back to system faces', fontError);
   }, [fontError]);
 
-  if (!fontsLoaded && !fontError) return null;
+
 
   return (
-    <GestureHandlerRootView style={styles.root} onLayout={onLayout}>
+    <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <AuthProvider>

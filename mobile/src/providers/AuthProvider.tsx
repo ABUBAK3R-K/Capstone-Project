@@ -51,10 +51,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     let active = true;
 
+    const timeout = setTimeout(() => {
+      if (active) setInitializing(false);
+    }, 5000);
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
       setSession(data.session);
-      setInitializing(false);
+    }).catch(() => {
+      // Storage can be temporarily unavailable during cold startup.
+    }).finally(() => {
+      clearTimeout(timeout);
+      if (active) setInitializing(false);
     });
 
     const { data: subscription } = supabase.auth.onAuthStateChange((_event, nextSession) => {
@@ -63,6 +70,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       active = false;
+      clearTimeout(timeout);
       subscription.subscription.unsubscribe();
     };
   }, []);
@@ -79,6 +87,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     let active = true;
     setLoadingProfile(true);
+    const deadline = setTimeout(() => {
+      if (active) setLoadingProfile(false);
+    }, 8000);
     supabase
       .from('profiles')
       .select('id, name, role, account_type')
@@ -86,6 +97,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .maybeSingle()
       .then(({ data, error }) => {
         if (!active) return;
+        clearTimeout(deadline);
         if (error) {
           console.warn('Failed to load profile', error);
           setProfile(null);
@@ -96,6 +108,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
 
     return () => {
+      clearTimeout(deadline);
       active = false;
     };
   }, [session?.user?.id]);
