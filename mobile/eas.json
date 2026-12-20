@@ -24,7 +24,8 @@
         "EXPO_PUBLIC_EVALUATOR": "false",
         "EXPO_PUBLIC_DEV_SKIP_AUTH": "false",
         "EXPO_PUBLIC_SUPABASE_URL": "https://awxjvjfpzxbhqfghbbor.supabase.co",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_Atv0oVR1tnQmowmX4U31qw_8iAEkF4p"
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_Atv0oVR1tnQmowmX4U31qw_8iAEkF4p",
+        "EXPO_PUBLIC_RECOMMENDATIONS_URL": "https://cityguide-recommendations.onrender.com"
       },
       "android": {
         "buildType": "apk"
