@@ -1,5 +1,7 @@
 # CityGuide · local acceptance, 19 December 2026
 
+> Historical snapshot. See [Android demo and website](ANDROID_DEMO.md) for the current connected release and checks.
+
 See [the updated production plan](PRODUCTION_PLAN.md) for the 200-place preview and the separate tuned model.
 
 **Release decision — hold.** The local walkthrough uses recorded FastAPI responses. There is no verified APK, named device run, independently verified town inventory or hosted download. No remote database was inspected or changed. The optional sequence study stays outside the release.

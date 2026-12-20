@@ -1,5 +1,7 @@
 # CityGuide · evaluator build and public release
 
+> Historical snapshot. See [Android demo and website](ANDROID_DEMO.md) for the current connected release and checks.
+
 20 December 2026 · Android 17 first · Local work only
 
 ## Release decision

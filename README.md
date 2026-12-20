@@ -1,6 +1,6 @@
 # CityGuide — Community-Curated City Guide
 
-[Evaluator APK and production roadmap](docs/PRODUCTION_PLAN.md) · [Local checks and setup](docs/CITYGUIDE_HANDOVER.md)
+[Android demo and website](docs/ANDROID_DEMO.md) · [Evaluator APK and production roadmap](docs/PRODUCTION_PLAN.md) · [Local checks and setup](docs/CITYGUIDE_HANDOVER.md)
 
 The Android evaluator profile includes a read-only 200-place Bhatkal taluk preview and two separate research demonstrations. Candidates await local verification.
 
@@ -21,13 +21,13 @@ A four-person capstone project, built entirely on free tiers and open data — n
 
 | Piece | Directory | Stack |
 | :-- | :-- | :-- |
-| Mobile app | [`/mobile`](./mobile) | React Native + Expo (managed), TypeScript, TanStack Query, `react-native-maps` |
+| Mobile app | [`/mobile`](./mobile) | React Native + Expo (managed), TypeScript, TanStack Query, Leaflet in a React Native WebView |
 | Recommendation service | [`/recommendation-service`](./recommendation-service) | Python 3.10+, FastAPI, scikit-learn (TF-IDF), `implicit` (ALS) |
 | Admin dashboard | [`/admin-dashboard`](./admin-dashboard) | Python, Streamlit, Folium |
 | Backend | [`/supabase`](./supabase) | Supabase: PostgreSQL + PostGIS, Auth, Storage, Row Level Security |
 
 The mobile client was rebuilt from Flutter to React Native; the backend and recommendation service
-were unaffected. Place data is bootstrapped from the OpenStreetMap Overpass API.
+were unaffected. The connected Bhatkal catalogue contains 200 unverified Overture listings. The research replay uses a separate OSM sample.
 
 ## How it fits together
 
