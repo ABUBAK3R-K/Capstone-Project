@@ -4,9 +4,12 @@ import assert from 'node:assert/strict';
 const dir = 'mobile/src/features/map/';
 const demo = JSON.parse(readFileSync(dir + 'replay.json', 'utf8'));
 const src = readFileSync(dir + 'StopMap.tsx', 'utf8');
+const leaflet = JSON.parse(readFileSync(dir+'leaflet.json','utf8'));
 const html = src
   .split('const html = `')[1]
   .split('`;')[0]
+  .replace('${leaflet.css}',()=>leaflet.css)
+  .replace('${leaflet.js}',()=>leaflet.js)
   .replace(/\$\{literal\(env.mapTileUrl.*?\)\}/, '"https://tiles.test/{z}/{x}/{y}.png"')
   .replace(/\$\{env.mapTileUrl .*?256\}/, '256')
   .replace(/\$\{env.mapTileUrl .*?0\}/, '0');
@@ -61,8 +64,10 @@ try {
     assert((await page.locator('.stop').count()) > 0);
   }
   outage = true;
+  await page.evaluate(()=> window.update({pins:[{lat:14.5,lng:74.4,id:'offline',label:'1'}],key:'offline',center:{lat:14.5,lng:74.4},fit:false}));
   await page.evaluate(() => map.setView([14.5, 74.4], 16, { animate: false }));
-  await page.waitForFunction(() => messages.some((m) => m.error), null, { timeout: 5000 });
+  await page.waitForFunction(() => messages.some((m) => m.tileError), null, { timeout: 5000 });
+  assert((await page.locator('.stop').count()) > 0);
   console.log('Map markers, selection and tile failure signal passed');
 } finally {
   await browser.close();

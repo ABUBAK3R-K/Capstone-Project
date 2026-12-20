@@ -1,26 +1,28 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Text, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { env } from '@/lib/env';
 import type { LatLng } from '@/lib/geo';
 
 const literal = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+const leaflet: {css:string;js:string} = require('./leaflet.json');
 const html = `<!doctype html><html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>${leaflet.css}</style>
 <style>body,#map{margin:0;height:100vh}.stop{display:grid;place-items:center;background:#006D68;
 color:white;border:2px solid white;border-radius:26px;font:bold 16px sans-serif;box-shadow:0 2px 6px #102B3555}
 .start{background:#FFB547;color:#102B35}.active{outline:3px solid #102B35}.leaflet-touch .leaflet-bar a{width:46px;height:46px;line-height:46px;color:#006D68}.leaflet-tooltip.place{font:600 14px sans-serif;color:#102B35;border:0;border-radius:8px;padding:7px 10px;max-width:165px;overflow:hidden;text-overflow:ellipsis}.cluster{background:#102B35}.leaflet-touch .leaflet-bar{border:0;box-shadow:0 2px 8px #102b3526}</style></head>
 <body><div id="map"></div><script>
 function post(data){window.ReactNativeWebView.postMessage(JSON.stringify(data))}
 window.onerror=()=>post({error:true})
-</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+</script><script>${leaflet.js}</script><script>
 const map=L.map('map',{zoomControl:false,attributionControl:false,zoomAnimation:false}).setView([13.99,74.55],14)
 L.control.scale({imperial:false,position:'bottomleft',maxWidth:84}).addTo(map)
 L.control.zoom({position:'bottomright'}).addTo(map)
 const layer=L.layerGroup().addTo(map)
 L.tileLayer(${literal(env.mapTileUrl || 'https://tile.openstreetmap.de/{z}/{x}/{y}.png')},
  {tileSize:${env.mapTileUrl ? env.mapTileSize : 256},zoomOffset:${env.mapTileUrl && env.mapTileSize === 512 ? -1 : 0},maxZoom:19})
- .on('tileerror',()=>post({error:true})).addTo(map)
+ .on('tileerror',()=>post({tileError:true})).addTo(map)
 let key='',state
 function draw(){
  if(!state)return
@@ -77,6 +79,7 @@ interface Props {
 }
 
 export function StopMap({ select, move, fail, ...state }: Props) {
+  const [missingTiles,setMissingTiles]=useState(false);
   const ref = useRef<WebView<object>>(null);
   const key = literal(state.fit ? [state.pins.map((p) => p.id),state.pins[0]?.label ? null : state.active] : state.center);
   const payload = literal({ ...state, key });
@@ -85,15 +88,18 @@ export function StopMap({ select, move, fail, ...state }: Props) {
     sync();
   }, [payload]);
   return (
+    <View style={{flex:1}}>
     <WebView<object>
       ref={ref}
       source={{ html }}
       onLoadEnd={sync}
       onError={fail}
+      onRenderProcessGone={fail}
       onMessage={(e) => {
         try {
           const data = JSON.parse(e.nativeEvent.data);
-          if (data.error) fail();
+          if (data.tileError) setMissingTiles(true);
+          else if (data.error) fail();
           else if (data.id) select(data.id);
           else if (Number.isFinite(data.center?.lat) && Number.isFinite(data.center?.lng)) move(data.center);
         } catch {
@@ -101,5 +107,7 @@ export function StopMap({ select, move, fail, ...state }: Props) {
         }
       }}
     />
+    {missingTiles && <Text style={{paddingHorizontal:12,paddingVertical:4,color:'#073f40'}}>Some tiles are offline. Pins and list still work.</Text>}
+    </View>
   );
 }
