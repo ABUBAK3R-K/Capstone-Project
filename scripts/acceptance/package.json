@@ -5,5 +5,11 @@
     "leaflet": "1.9.4",
     "playwright-core": "1.66.1",
     "prettier": "3.10.3"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.28.2",
+    "lucide": "1.94.0",
+    "motion": "15.0.3"
   }
 }
