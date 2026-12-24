@@ -17,7 +17,7 @@ setup steps only the project owner can do (credentials, live database, deploy), 
 
 1. Create a project at [supabase.com](https://supabase.com/).
 2. In **SQL Editor**, run every file in [`supabase/migrations/`](supabase/migrations) **in order**,
-   `001_initial_schema.sql` through `011_booking_cancellation.sql`. There is no single migrate
+   `001_initial_schema.sql` through `012_explore.sql`. There is no single migrate
    command — run them one after another.
 3. Run [`supabase/test_rls.sql`](supabase/test_rls.sql). It must end with `ALL RLS CHECKS PASSED`
    (it rolls itself back, so it leaves no data behind).
@@ -41,7 +41,11 @@ For a project that stopped at `008_business_accounts.sql`, that is:
 1. `009_business_hardening.sql`
 2. `010_places_dedupe_and_search.sql`
 3. `011_booking_cancellation.sql`
-4. `test_rls.sql` → must end `ALL RLS CHECKS PASSED`
+4. `012_explore.sql`
+5. `test_rls.sql` → must end `ALL RLS CHECKS PASSED`
+
+Don't skip `012`: the mobile app uploads report photos to the private `report-private` bucket it
+creates, so photo reports fail without it.
 
 After `009`, audit approved businesses (`PROJECT_STATUS.md`, step 3), and make sure everyone runs
 the updated mobile app. Older builds send a column `009` no longer accepts when a business answers

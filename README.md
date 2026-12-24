@@ -52,7 +52,7 @@ ALS over view/save/visit history) once a place has enough interactions.
 | [`/mobile`](./mobile) | Mobile developer | Map, search, place detail, similar places, add-a-place, reporting, bookings, business owner screens |
 | [`/recommendation-service`](./recommendation-service) | Recommendation engineer | Strategies, API, offline evaluation, synthetic data generator |
 | [`/admin-dashboard`](./admin-dashboard) | Admin / web developer | Report triage, business verification and management |
-| [`/supabase`](./supabase) | Backend / database developer | Migrations `001`–`011`, RLS test suite, OSM seed script |
+| [`/supabase`](./supabase) | Backend / database developer | Migrations `001`–`012`, RLS test suite, OSM seed script |
 | [`/docs`](./docs) | Everyone | Methodology, evaluation results, deployment guide |
 
 ## Getting started

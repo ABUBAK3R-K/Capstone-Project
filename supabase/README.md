@@ -14,7 +14,7 @@ Everything else in the repo reads and writes this one database.
 
 ## 📂 Contents
 
-### `migrations/` — apply in order, `001` → `011`
+### `migrations/` — apply in order, `001` → `012`
 
 | File | What it does |
 | :-- | :-- |
@@ -29,6 +29,7 @@ Everything else in the repo reads and writes this one database.
 | `009_business_hardening.sql` | Column grants so businesses can't self-approve and customers can't self-confirm; booking validation and status-transition triggers; contributions to `places` credited to their author; reports must start `reported` |
 | `010_places_dedupe_and_search.sql` | `places.osm_id` (idempotent seeding) + merge of duplicate seed rows; `search_places` capped at 50 and matching category/type |
 | `011_booking_cancellation.sql` | Customers can cancel their own bookings; role-aware status transitions |
+| `012_explore.sql` | Private `report-private` bucket for new report photos (readable by the uploader, `authority` and `admin`); retry guards that ignore duplicate favourites/visits and reject repeated bookings; `report_status_history`, filled by trigger on each status change |
 
 **The column-lock rule** (learned the hard way in 008 → 009): to make a column read-only for
 clients, `revoke all` on the table and `grant` back only the writable columns. A bare

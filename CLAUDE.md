@@ -59,7 +59,7 @@ python -m pytest tests       # unit tests for lib/
 ```
 
 ### Supabase (`/supabase`)
-Apply `migrations/001_initial_schema.sql` through `011_booking_cancellation.sql` **in order** in a
+Apply `migrations/001_initial_schema.sql` through `012_explore.sql` **in order** in a
 Supabase Cloud project's SQL editor. There is no single "run migrations" command in this repo, and no
 `supabase/config.toml` for the local CLI — apply the numbered files sequentially.
 

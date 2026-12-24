@@ -103,6 +103,7 @@ If your Supabase project already has `001`–`008` applied, run **only** these, 
 1. `supabase/migrations/009_business_hardening.sql`
 2. `supabase/migrations/010_places_dedupe_and_search.sql`
 3. `supabase/migrations/011_booking_cancellation.sql`
+4. `supabase/migrations/012_explore.sql`
 
 Then run `supabase/test_rls.sql`. It must end with **`ALL RLS CHECKS PASSED`**. If it prints
 `FAIL: …`, that line names the rule that's wrong — stop and fix it before going further.
